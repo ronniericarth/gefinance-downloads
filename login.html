@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Entrar</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+</head>
+<body class="pagina-login">
+<script src="guarda.js"></script>
+
+<!-- Marca d'água do fundo: gráfico, barras, rosca e símbolos de dinheiro, bem apagados e em movimento lento -->
+<div class="login-fundo" aria-hidden="true">
+  <svg class="lf-cena" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="lfArea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="currentColor" stop-opacity=".22"/>
+        <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <!-- linhas de extrato -->
+    <g class="lf-extrato">
+      <rect x="1040" y="118" width="250" height="8" rx="4"/><rect x="1300" y="118" width="64" height="8" rx="4"/>
+      <rect x="1040" y="146" width="190" height="8" rx="4"/><rect x="1300" y="146" width="64" height="8" rx="4"/>
+      <rect x="1040" y="174" width="226" height="8" rx="4"/><rect x="1300" y="174" width="64" height="8" rx="4"/>
+      <rect x="1040" y="202" width="160" height="8" rx="4"/><rect x="1300" y="202" width="64" height="8" rx="4"/>
+    </g>
+
+    <!-- rosca de categorias -->
+    <g class="lf-rosca" transform="translate(228 210)">
+      <circle r="92" class="lf-rosca-trilho"/>
+      <circle r="92" class="lf-rosca-a" pathLength="100"/>
+      <circle r="92" class="lf-rosca-b" pathLength="100"/>
+      <circle r="92" class="lf-rosca-c" pathLength="100"/>
+    </g>
+
+    <!-- barras -->
+    <g class="lf-barras" transform="translate(96 820)">
+      <rect x="0"   y="-120" width="34" height="120" rx="6" style="--i:0"/>
+      <rect x="52"  y="-176" width="34" height="176" rx="6" style="--i:1"/>
+      <rect x="104" y="-138" width="34" height="138" rx="6" style="--i:2"/>
+      <rect x="156" y="-224" width="34" height="224" rx="6" style="--i:3"/>
+      <rect x="208" y="-188" width="34" height="188" rx="6" style="--i:4"/>
+      <rect x="260" y="-262" width="34" height="262" rx="6" style="--i:5"/>
+    </g>
+
+    <!-- curva do saldo, com a área por baixo e um ponto que percorre a linha -->
+    <g class="lf-curva">
+      <path class="lf-area" d="M-40 820 C 120 810, 260 790, 420 760 S 620 640, 740 650 S 900 560, 1010 520 S 1180 430, 1290 380 S 1400 300, 1480 270 L 1480 900 L -40 900 Z" fill="url(#lfArea)"/>
+      <path id="lfLinha" class="lf-linha" pathLength="1" d="M-40 820 C 120 810, 260 790, 420 760 S 620 640, 740 650 S 900 560, 1010 520 S 1180 430, 1290 380 S 1400 300, 1480 270"/>
+      <circle class="lf-ponto" r="7">
+        <animateMotion dur="14s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1">
+          <mpath href="#lfLinha"/>
+        </animateMotion>
+      </circle>
+    </g>
+
+    <!-- símbolos que sobem devagar -->
+    <g class="lf-simbolos">
+      <text x="640" y="250" style="--d:0s;--t:26s">R$</text>
+      <text x="1180" y="640" style="--d:-9s;--t:30s">%</text>
+      <text x="380" y="520" style="--d:-4s;--t:22s">+</text>
+      <text x="900" y="180" style="--d:-14s;--t:28s">R$</text>
+      <circle cx="1120" cy="820" r="18" style="--d:-6s;--t:24s"/>
+      <circle cx="560" cy="860" r="12" style="--d:-17s;--t:27s"/>
+      <circle cx="1360" cy="560" r="14" style="--d:-2s;--t:25s"/>
+    </g>
+  </svg>
+</div>
+
+<main class="login-card lc">
+  <div class="lc-marca">
+    <span class="lc-logo"><img src="logo.png" width="30" height="30" alt=""></span>
+    <span class="lc-nome">GeFinance</span>
+  </div>
+  <h1 class="lc-titulo">Bem-vindo de volta</h1>
+  <p class="lc-sub">Entre para acessar o seu controle financeiro.</p>
+
+  <!-- só na demonstração online (/api/demonstracao) -->
+  <div id="caixaDemo" class="caixa-demo" hidden>
+    <strong>Demonstração do GeFinance</strong>
+    <span>Usuário <code id="demoUsuario"></code> · senha <code id="demoSenha"></code></span>
+    <small>Os dados são de exemplo e voltam ao início todos os dias.</small>
+    <button type="button" id="btnDemo">Entrar na demonstração</button>
+  </div>
+
+  <form id="formLogin" autocomplete="on" novalidate>
+    <!-- versão online no endereço único: em qual conta entrar -->
+    <div id="campoConta" class="lc-grupo" hidden>
+      <label for="conta">Conta</label>
+      <div class="lc-campo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-3h4v3"/></svg>
+        <input id="conta" name="conta" type="text" autocapitalize="none" autocorrect="off" spellcheck="false"
+               autocomplete="organization" placeholder="O nome da sua conta">
+      </div>
+    </div>
+    <div id="contaEscolhida" class="lc-conta" hidden>
+      <span class="lc-conta-ini" id="contaInicial" aria-hidden="true"></span>
+      <span class="lc-conta-txt"><small>Conta</small><b id="contaNome"></b></span>
+      <button type="button" id="btnTrocarConta" class="link-botao">Trocar</button>
+    </div>
+
+    <div class="lc-grupo">
+      <label for="usuario">Usuário</label>
+      <div class="lc-campo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"
+               placeholder="Seu usuário" required autofocus>
+      </div>
+    </div>
+
+    <div class="lc-grupo">
+      <div class="lc-rotulo">
+        <label for="senha">Senha</label>
+        <a href="/esqueci-senha.html" id="lnkEsqueci">Esqueci a senha</a>
+      </div>
+      <div class="lc-campo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+        <button type="button" id="btnOlho" class="lc-olho" aria-label="Mostrar senha" aria-pressed="false">
+          <svg class="olho-aberto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="olho-fechado" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+        </button>
+      </div>
+      <p id="avisoCaps" class="lc-caps" hidden>Caps Lock está ativado</p>
+    </div>
+
+    <div id="erro" class="aviso" role="alert" hidden></div>
+
+    <button id="btnEntrar" class="lc-entrar" type="submit">
+      <span class="lc-entrar-txt">Entrar</span>
+      <svg class="lc-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span class="lc-giro" aria-hidden="true"></span>
+    </button>
+  </form>
+
+  <div class="links lc-links">
+    <a href="/esqueci-senha.html" id="lnkPrimeiro">Primeiro acesso? Defina a sua senha</a>
+    <div id="lnkCadastroBloco" class="lc-cadastro" hidden>
+      <span>Ainda não tem conta?</span>
+      <a href="/cadastro" id="lnkCadastro">Crie grátis</a>
+    </div>
+  </div>
+
+  <div class="lc-rodape">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    <span>Conexão protegida</span>
+    <span class="versao-login" data-versao></span>
+  </div>
+</main>
+
+<script src="login.js"></script>
+</body>
+</html>
