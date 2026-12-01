@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance: o extrato do banco, finalmente fazendo sentido</title>
+  <meta name="description" content="Controle financeiro online para a sua casa e para o seu negócio. Importe o extrato do banco e veja despesas, receitas, fluxo de caixa, orçamento e relatórios. Teste 7 dias grátis, sem cartão.">
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <meta name="theme-color" content="#0c1829">
+  <meta property="og:title" content="GeFinance: o extrato do banco, finalmente fazendo sentido">
+  <meta property="og:description" content="As contas da casa e do negócio em ordem, a partir do extrato do banco. Online, no computador e no celular. Teste 7 dias grátis, sem cartão.">
+  <meta property="og:image" content="https://gefinance.app.br/img/tela-dashboard.webp">
+  <meta property="og:url" content="https://gefinance.app.br/">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="preload" href="fontes/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="largura topo-linha">
+    <a class="marca" href="#" aria-label="GeFinance, início"><img src="img/logo.png" width="30" height="30" alt=""><span>GeFinance</span></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#por-dentro">Por dentro</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#precos">Preços</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="topo-acoes">
+      <a class="link-entrar" href="https://app.gefinance.app.br/login.html">Entrar</a>
+      <a class="botao botao-pequeno" href="https://app.gefinance.app.br/cadastro">Criar conta grátis</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ===== abertura: o extrato de verdade, que a pessoa pode agrupar ===== -->
+  <section class="abertura">
+    <div class="largura abertura-grade">
+      <div class="abertura-texto">
+        <h1><span class="h1-linha">O extrato do banco,</span> <span class="h1-linha">finalmente</span> <span class="h1-linha">fazendo sentido.</span></h1>
+        <p class="lead">Importe o arquivo do banco e o GeFinance mostra para onde foi cada real: por categoria, por conta,
+          mês a mês. Para as contas da casa e para o caixa do seu negócio, no navegador e no celular.</p>
+        <div class="acoes">
+          <a class="botao" href="https://app.gefinance.app.br/cadastro">Testar 7 dias grátis</a>
+          <a class="botao botao-linha" href="#por-dentro">Ver por dentro</a>
+        </div>
+        <p class="garantias">Sem cartão de crédito. Cancele quando quiser.</p>
+      </div>
+
+      <div class="demo" id="demo">
+        <div class="demo-topo">
+          <div class="troca" role="group" aria-label="Exemplo">
+            <button type="button" data-exemplo="casa" aria-pressed="true">Em casa</button>
+            <button type="button" data-exemplo="empresa" aria-pressed="false">Na empresa</button>
+          </div>
+          <span class="demo-arquivo" id="demoArquivo">extrato-novembro.ofx</span>
+        </div>
+
+        <div class="faixa" id="faixa" aria-live="polite">
+          <span class="faixa-dica" id="faixaDica">Arraste um título para cá e agrupe</span>
+        </div>
+
+        <div class="extrato" role="table" aria-label="Extrato de exemplo" aria-describedby="demoAjuda">
+          <div class="ext-cab" role="row">
+            <span role="columnheader">Data</span>
+            <span role="columnheader">Lançamento</span>
+            <span role="columnheader"><button type="button" class="col" data-col="categoria" aria-pressed="false"><i aria-hidden="true"></i>Categoria</button></span>
+            <span role="columnheader" class="c-conta"><button type="button" class="col" data-col="conta" aria-pressed="false"><i aria-hidden="true"></i>Conta</button></span>
+            <span role="columnheader" class="dir">Valor</span>
+          </div>
+          <div class="ext-corpo" id="extCorpo" role="rowgroup"></div>
+          <div class="ext-rodape">
+            <span>Saldo do período</span>
+            <strong id="extSaldo"></strong>
+          </div>
+        </div>
+        <p class="demo-ajuda" id="demoAjuda">Arraste <b>Categoria</b> ou <b>Conta</b> para a faixa, ou toque no título. É assim
+          que funcionam as listas de despesas, receitas e o fluxo de caixa no sistema.</p>
+      </div>
+    </div>
+
+    <div class="largura">
+      <p class="formatos">Lê o extrato de qualquer banco em <span>OFX</span>, <span>CSV</span> ou <span>PDF</span>, e a fatura do cartão.</p>
+    </div>
+  </section>
+
+  <!-- ===== dashboard ===== -->
+  <section id="por-dentro" class="painel-escuro">
+    <div class="largura">
+      <div class="cabeca-secao cabeca-dupla">
+        <div>
+          <h2>Um mês inteiro numa tela.</h2>
+          <p class="intro">O dashboard compara com o mês anterior, separa as despesas por categoria e mostra se o ano
+            está sobrando ou faltando. Tema claro, escuro ou automático.</p>
+        </div>
+        <div class="tema-troca" role="group" aria-label="Tema da tela">
+          <button type="button" data-tema="claro" aria-pressed="true">Claro</button>
+          <button type="button" data-tema="escuro" aria-pressed="false">Escuro</button>
+        </div>
+      </div>
+
+      <figure class="janela janela-grande revelar" id="janelaDash">
+        <div class="janela-barra" aria-hidden="true"><span class="janela-url">app.gefinance.app.br</span></div>
+        <div class="janela-tela">
+          <img class="tema-img ativa" data-tema="claro" src="img/tela-dashboard.webp" width="1920" height="2000"
+               alt="Dashboard do GeFinance no tema claro: receitas, despesas, saldo das contas, próximos vencimentos e gráficos" fetchpriority="high">
+          <img class="tema-img" data-tema="escuro" src="img/tela-dashboard-escuro.webp" width="1920" height="2000"
+               alt="Dashboard do GeFinance no tema escuro" loading="lazy">
+        </div>
+      </figure>
+
+      <ul class="notas">
+        <li><span class="nota-marca" style="--c:#4ade80"></span><h3>Este mês e o anterior</h3><p>Receitas, despesas e resultado lado a lado, com a variação em cada card.</p></li>
+        <li><span class="nota-marca" style="--c:#818cf8"></span><h3>Onde o dinheiro foi</h3><p>As maiores categorias do mês, com valor e participação de cada uma.</p></li>
+        <li><span class="nota-marca" style="--c:#f87171"></span><h3>O ano em uma curva</h3><p>A área entre receitas e despesas mostra o que sobrou, ou faltou, em cada mês.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== telas ===== -->
+  <section id="telas" class="secao">
+    <div class="largura">
+      <div class="cabeca-secao">
+        <h2>As listas se organizam do jeito que você pensa.</h2>
+        <p class="intro">Agrupe despesas por categoria, o fluxo de caixa por mês ou por conta, e veja o total de cada
+          grupo. O sistema lembra a sua escolha.</p>
+      </div>
+
+      <div class="abas" role="tablist" aria-label="Telas do sistema">
+        <button role="tab" id="aba-despesas" aria-controls="painel-tela" aria-selected="true" data-tela="despesas"
+                data-legenda="Despesas agrupadas por categoria, com quantidade, vencidas e total de cada grupo.">Despesas</button>
+        <button role="tab" id="aba-fluxo" aria-controls="painel-tela" aria-selected="false" tabindex="-1" data-tela="fluxo"
+                data-legenda="Fluxo de caixa agrupado por entrada e saída e, dentro delas, por categoria. Imprime o período inteiro.">Fluxo de caixa</button>
+        <button role="tab" id="aba-importacao" aria-controls="painel-tela" aria-selected="false" tabindex="-1" data-tela="importacao"
+                data-legenda="Importação: o arquivo do banco vira lançamentos. Filtre por data, classifique e importe só o que quiser.">Importar extrato</button>
+        <button role="tab" id="aba-orcamento" aria-controls="painel-tela" aria-selected="false" tabindex="-1" data-tela="orcamento"
+                data-legenda="Orçamento: quanto você planejou para cada categoria e quanto já foi.">Orçamento</button>
+        <button role="tab" id="aba-relatorios" aria-controls="painel-tela" aria-selected="false" tabindex="-1" data-tela="relatorios"
+                data-legenda="Relatórios prontos, em Excel ou PDF: despesas por categoria, DRE gerencial, orçado x realizado.">Relatórios</button>
+      </div>
+
+      <figure class="janela" id="painel-tela" role="tabpanel" aria-labelledby="aba-despesas">
+        <div class="janela-barra" aria-hidden="true"><span class="janela-url">app.gefinance.app.br</span></div>
+        <div class="janela-tela">
+          <img id="imgTela" src="img/tela-despesas.webp" width="1920" height="1200" alt="Tela do GeFinance: Despesas" loading="lazy">
+        </div>
+      </figure>
+      <p class="legenda" id="legendaTela">Despesas agrupadas por categoria, com quantidade, vencidas e total de cada grupo.</p>
+    </div>
+  </section>
+
+  <!-- ===== recursos ===== -->
+  <section id="recursos" class="secao secao-borda">
+    <div class="largura recursos-grade">
+      <div class="cabeca-secao cabeca-fixa">
+        <h2>Tudo o que mexe com o seu dinheiro, num lugar só.</h2>
+        <p class="intro">Com os números que saem do banco, não de uma planilha digitada à mão.</p>
+        <a class="botao botao-linha" href="https://app.gefinance.app.br/cadastro">Criar conta grátis</a>
+      </div>
+      <dl class="recursos">
+        <div><dt>Importação de extratos</dt><dd>OFX, CSV ou PDF de qualquer banco. O que já entrou é reconhecido e não duplica.</dd></div>
+        <div><dt>Faturas de cartão</dt><dd>Cada compra da fatura vira uma despesa, na categoria certa, com a data do vencimento ou da compra.</dd></div>
+        <div><dt>Contas a pagar e a receber</dt><dd>Vencimentos, situação e conta de cada lançamento. Pague várias de uma vez e estorne se errar.</dd></div>
+        <div><dt>Fluxo de caixa</dt><dd>O saldo dia a dia, por conta ou de todas juntas, agrupado como você quiser.</dd></div>
+        <div><dt>Orçamento por categoria</dt><dd>Defina quanto pretende gastar e acompanhe, durante o mês, o que já passou do planejado.</dd></div>
+        <div><dt>Relatórios</dt><dd>Despesas por categoria, resultado do mês, projeção de caixa e, na empresa, DRE gerencial. Em Excel ou PDF.</dd></div>
+        <div><dt>Parcelas e contas fixas</dt><dd>Replique um lançamento para os meses seguintes com um clique. Transferências entre contas não viram despesa.</dd></div>
+        <div><dt>Família ou equipe</dt><dd>Cada pessoa com seu usuário e permissão por tela: quem consulta, quem lança e quem pode excluir.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===== para quem ===== -->
+  <section id="para-quem" class="secao">
+    <div class="largura">
+      <div class="cabeca-secao">
+        <h2>Um sistema, dois jeitos de usar.</h2>
+        <p class="intro">O mesmo GeFinance organiza as contas da casa e as do negócio, em contas separadas.</p>
+      </div>
+      <div class="publicos">
+        <article class="publico">
+          <h3>Em casa</h3>
+          <p class="publico-frase">Quanto entra, quanto sai e o que dá para guardar no fim do mês.</p>
+          <ul>
+            <li>Salário, contas da casa, escola e cartão no mesmo lugar</li>
+            <li>Orçamento por categoria, com o que passou do planejado</li>
+            <li>A fatura do cartão importada, compra por compra</li>
+            <li>O casal dividindo o acesso, cada um com seu usuário</li>
+          </ul>
+        </article>
+        <article class="publico">
+          <h3>Na empresa</h3>
+          <p class="publico-frase">Do autônomo à pequena empresa: o caixa de hoje e o que vem pela frente.</p>
+          <ul>
+            <li>Contas a pagar e a receber, com vencimentos</li>
+            <li>Fluxo de caixa e projeção dos próximos dias</li>
+            <li>DRE gerencial e orçado x realizado</li>
+            <li>Equipe com permissão por tela</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== celular ===== -->
+  <section id="celular" class="secao secao-papel">
+    <div class="largura celular-grade">
+      <div class="celular-texto">
+        <h2>No bolso, como um aplicativo.</h2>
+        <p class="intro">O GeFinance abre em qualquer navegador, do computador ou do celular. Com a assinatura ativa,
+          dá para instalar na tela inicial do Android ou do iPhone e abrir como um app, sem loja e sem atualizar nada.</p>
+        <ol class="passos">
+          <li><b>Crie a conta</b> e importe o primeiro extrato.</li>
+          <li><b>Assine</b> dentro do próprio sistema, quando decidir.</li>
+          <li><b>Instale no celular</b> pela opção que aparece no menu.</li>
+        </ol>
+      </div>
+      <div class="aparelho" aria-hidden="true">
+        <img src="img/tela-celular.webp" width="780" height="1688" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== segurança ===== -->
+  <section id="seguranca" class="secao">
+    <div class="largura seguranca">
+      <div class="cabeca-secao cabeca-fixa">
+        <h2>Seus números, bem guardados.</h2>
+        <p class="intro">O que está no GeFinance é seu. O sistema foi feito para continuar assim.</p>
+      </div>
+      <ul class="garantias-lista">
+        <li><h3>Um espaço só seu</h3><p>Cada conta tem o próprio banco de dados, separado dos demais. Uma consulta feita na
+          sua conta não alcança os dados de outro cliente.</p></li>
+        <li><h3>Senha que nem nós lemos</h3><p>As senhas são guardadas como código irreversível, nunca em texto, e a
+          conexão é cifrada (HTTPS).</p></li>
+        <li><h3>Cada pessoa vê o que deve</h3><p>Permissão por tela para cada usuário: quem só consulta, quem lança e quem
+          pode excluir.</p></li>
+        <li><h3>Seus dados saem com você</h3><p>Em <b>Sistema &gt; Meus dados</b> você baixa tudo o que lançou, quando
+          quiser. As cópias de segurança ficam por nossa conta.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== preços ===== -->
+  <section id="precos" class="secao secao-papel">
+    <div class="largura">
+      <div class="cabeca-secao cabeca-centro">
+        <h2>Um preço, tudo incluído.</h2>
+        <p class="intro">Todos os recursos, usuários e atualizações. Comece com 7 dias grátis e assine quando decidir:
+          a conta é liberada na hora e nada do que você lançou se perde.</p>
+      </div>
+      <div class="planos">
+        <article class="plano plano-anual">
+          <div class="plano-cab"><h3>Anual</h3><span class="selo">R$ 25,20 a menos no ano</span></div>
+          <p class="preco"><span class="moeda">12x de R$</span><span class="numero">19,90</span></p>
+          <p class="preco-detalhe">R$ 238,80 por 12 meses, em até 12x sem juros no cartão, Pix ou boleto.</p>
+          <a class="botao" href="https://app.gefinance.app.br/cadastro">Começar com 7 dias grátis</a>
+        </article>
+        <article class="plano">
+          <div class="plano-cab"><h3>Mensal</h3></div>
+          <p class="preco"><span class="moeda">R$</span><span class="numero">22,00</span><span class="moeda">por mês</span></p>
+          <p class="preco-detalhe">Renovação a cada mês. Cancele quando quiser, sem multa.</p>
+          <a class="botao botao-linha" href="https://app.gefinance.app.br/cadastro">Começar com 7 dias grátis</a>
+        </article>
+      </div>
+      <ul class="incluso">
+        <li>Todos os recursos e relatórios</li>
+        <li>Usuários com permissão por tela</li>
+        <li>App no celular</li>
+        <li>Cópias de segurança</li>
+        <li>Atualizações</li>
+      </ul>
+      <p class="por-que"><b>Por que é pago?</b> Porque quem paga é você, e é para você que ele trabalha: sem anúncios, e
+        seus dados não são vendidos nem repassados a ninguém.</p>
+    </div>
+  </section>
+
+  <!-- ===== dúvidas ===== -->
+  <section id="duvidas" class="secao">
+    <div class="largura duvidas-grade">
+      <div class="cabeca-secao cabeca-fixa">
+        <h2>Dúvidas de quem está chegando.</h2>
+        <p class="intro">Não achou a sua? Escreva para <a href="mailto:contato@gefinance.app.br">contato@gefinance.app.br</a>
+          ou chame no <a href="https://wa.me/5533999359508" target="_blank" rel="noopener">WhatsApp (33) 99935-9508</a>.</p>
+      </div>
+      <div class="duvidas">
+        <details>
+          <summary>Onde ficam os meus dados?</summary>
+          <p>Em servidores que contratamos, e cada conta tem seu próprio banco de dados, separado dos demais: uma consulta
+            feita na sua conta não alcança os dados de outro cliente. A <a href="privacidade.html">política de
+            privacidade</a> descreve isso em detalhe.</p>
+        </details>
+        <details>
+          <summary>Preciso instalar alguma coisa?</summary>
+          <p>Não. O GeFinance roda no navegador, em qualquer computador, tablet ou celular, inclusive no Mac. Com a
+            assinatura ativa, você ainda pode instalá-lo na tela inicial do celular, como um aplicativo.</p>
+        </details>
+        <details>
+          <summary>Quais bancos posso importar?</summary>
+          <p>Qualquer banco que forneça o extrato em OFX (quase todos, em "Exportar extrato"), CSV ou PDF gerado pelo
+            próprio banco. Faturas de cartão em PDF ou CSV também. PDF escaneado ou foto não funciona.</p>
+        </details>
+        <details>
+          <summary>O que acontece quando o teste grátis termina?</summary>
+          <p>O sistema pede a assinatura, que você faz ali mesmo. Nada é apagado: tudo o que você lançou no teste continua
+            lá, e a conta é liberada assim que o pagamento é confirmado.</p>
+        </details>
+        <details>
+          <summary>E se eu não renovar a assinatura?</summary>
+          <p>O sistema deixa de abrir, mas seus dados não são apagados por isso. Eles ficam guardados por 90 dias, prazo em
+            que você pode pedir uma cópia ou reativar a conta; depois disso são apagados em definitivo.</p>
+        </details>
+        <details>
+          <summary>Posso cancelar quando quiser?</summary>
+          <p>Pode, sem multa. O cancelamento interrompe as cobranças seguintes e você usa até o fim do período já pago.
+            Compras pela internet também podem ser desistidas em até 7 dias, conforme o Código de Defesa do Consumidor.</p>
+        </details>
+        <details>
+          <summary>Já uso o GeFinance instalado no computador. Consigo levar meus dados?</summary>
+          <p>Sim, e você mesmo faz. Atualize o GeFinance instalado, abra <b>Sistema &gt; Meus dados</b> e baixe o arquivo
+            com tudo o que está lá. Crie a conta online e, antes de lançar qualquer coisa, envie esse arquivo na mesma
+            tela. Contas, lançamentos, cadastros, orçamentos e usuários vão juntos, e cada pessoa entra com a senha de
+            sempre.</p>
+        </details>
+        <details>
+          <summary>Dá para dividir com a família ou com a equipe?</summary>
+          <p>Sim. Cada pessoa tem seu usuário e suas permissões por tela, e todos acessam o mesmo GeFinance, de onde
+            estiverem.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== chamada final ===== -->
+  <section class="largura" id="chamadaFinal">
+    <div class="chamada">
+      <h2>Veja o seu mês com os números do seu banco.</h2>
+      <div class="chamada-lado">
+        <p>Crie a conta, importe um extrato e confira o fluxo de caixa em poucos minutos.</p>
+        <a class="botao botao-claro" href="https://app.gefinance.app.br/cadastro">Testar 7 dias grátis</a>
+        <p class="chamada-nota">Sem cartão de crédito.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- aviso de cookies: o Pixel da Meta só carrega depois do "Aceitar" (LGPD) -->
+<div class="aviso-cookies" id="avisoCookies" role="dialog" aria-live="polite" aria-labelledby="avisoCookiesTitulo" hidden>
+  <p id="avisoCookiesTitulo"><b>Cookies de medição</b></p>
+  <p>Usamos cookies da Meta para saber quais anúncios trazem visitas. Nada é enviado se você recusar.
+    <a href="privacidade.html#este-site">Saiba mais</a></p>
+  <div class="aviso-cookies-acoes">
+    <button type="button" class="botao botao-pequeno botao-linha" data-cookies="nao">Recusar</button>
+    <button type="button" class="botao botao-pequeno" data-cookies="sim">Aceitar</button>
+  </div>
+</div>
+
+<div class="barra-fixa" id="barraFixa" hidden>
+  <span>7 dias grátis. Depois, a partir de <b>R$&nbsp;19,90</b> por mês.</span>
+  <a class="botao botao-pequeno" href="https://app.gefinance.app.br/cadastro">Começar</a>
+</div>
+
+<footer class="rodape">
+  <div class="largura rodape-linha">
+    <div class="rodape-marca">
+      <a class="marca" href="#"><img src="img/logo.png" width="28" height="28" alt=""><span>GeFinance</span></a>
+      <p>Controle financeiro online para a sua casa e o seu negócio.</p>
+    </div>
+    <nav aria-label="Produto">
+      <h3>Produto</h3>
+      <a href="#por-dentro">Por dentro</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#precos">Preços</a>
+      <a href="https://app.gefinance.app.br/login.html">Entrar</a>
+    </nav>
+    <nav aria-label="Atendimento">
+      <h3>Atendimento</h3>
+      <a href="mailto:contato@gefinance.app.br">contato@gefinance.app.br</a>
+      <a href="https://wa.me/5533999359508" target="_blank" rel="noopener">WhatsApp (33) 99935-9508</a>
+      <a href="#duvidas">Dúvidas frequentes</a>
+    </nav>
+    <nav aria-label="Documentos">
+      <h3>Documentos</h3>
+      <a href="termos.html">Termos de uso</a>
+      <a href="privacidade.html">Privacidade</a>
+      <a href="#" id="lnkCookies">Preferências de cookies</a>
+    </nav>
+  </div>
+  <div class="largura">
+    <p class="cnpj">Ronnie Ricarth Cabral Granja LTDA, CNPJ 53.668.092/0001-49</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
