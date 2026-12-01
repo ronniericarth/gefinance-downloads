@@ -217,6 +217,7 @@
       const min = body.classList.toggle('menu-min');
       gravarMin(min);
     });
+    if (window.gfPaleta) aside.appendChild(window.gfPaleta.botao('menu-recolher menu-tema menu-cores'));
     if (window.gfTema) aside.appendChild(window.gfTema.botao('menu-recolher menu-tema'));
     aside.appendChild(recolher);
 
