@@ -97,7 +97,7 @@
       el.type = 'button'; el.className = classe;
       el.setAttribute('aria-haspopup', 'true'); el.setAttribute('aria-expanded', 'false');
       el.title = 'Cores do sistema';
-      el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg><span>Cores</span>';
+      el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg><span>Cores</span>';   // texto fixo deste arquivo
       const painel = document.createElement('div');
       painel.className = 'paleta-painel'; painel.hidden = true;
       painel.setAttribute('role', 'radiogroup'); painel.setAttribute('aria-label', 'Paleta de cores');
