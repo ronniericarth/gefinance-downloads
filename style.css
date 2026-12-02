@@ -2081,3 +2081,12 @@ body.menu-min .paleta-painel { left: calc(100% + 8px); bottom: 0; }
 @keyframes paleta-abrir { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .paleta-painel { animation: none; } }
 @media print { .paleta-caixa { display: none !important; } }
+
+/* ---------- impressão: só o que é do GeFinance ----------
+   Extensões do navegador (assistentes, leitores, tradutores) colocam botões flutuantes na página, e eles
+   saíam nos relatórios em PDF. Na impressão ficam só o cabeçalho e o conteúdo do sistema: qualquer outro
+   elemento solto no body, ou fora dele, é escondido. */
+@media print {
+  html > :not(head):not(body) { display: none !important; }
+  body > :not(header):not(main):not(dialog) { display: none !important; }
+}
