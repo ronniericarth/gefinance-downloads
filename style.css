@@ -2037,7 +2037,12 @@ dialog[open]::backdrop { animation: dlg-veu 200ms ease; }
 .menu-lateral .menu-aviso.teste, .menu-lateral .menu-aviso.menu-atualizacao {
   background: color-mix(in srgb, var(--saldo) 24%, transparent); color: #fff;
 }
-.menu-marca .versao-menu, .menu-marca small { color: var(--barra-fraco); }
+/* selo da versão ao lado do nome, no menu escuro: fundo translúcido e texto claro */
+.menu-lateral .menu-versao {
+  color: var(--barra-suave);
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .14);
+}
 
 .topo {
   background: var(--topo, var(--superficie));
