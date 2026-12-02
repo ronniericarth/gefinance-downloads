@@ -156,7 +156,9 @@ main { padding: 20px 28px 32px; max-width: 1500px; margin: 0 auto; }
 
 /* ---------- gráficos ---------- */
 .chart-wrap { position: relative; height: 280px; }
-.vazio {
+/* aviso de "sem dados" por cima do gráfico. Só dentro do quadro do gráfico: fora dele, o bloco absoluto
+   cobria a tela inteira e travava os cliques (relatório sem resultado). */
+.chart-wrap .vazio {
   position: absolute;
   inset: 0;
   display: grid;
