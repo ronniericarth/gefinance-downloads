@@ -233,8 +233,9 @@ th {
   z-index: 3;   /* acima dos botões das linhas (que têm posição própria por causa das animações) */
   background: var(--superficie);
   color: var(--texto-suave);
-  font-weight: 600;
-  font-size: .8rem;
+  color: color-mix(in srgb, var(--texto) 80%, var(--texto-suave));   /* cabeçalho mais destacado que o texto auxiliar */
+  font-weight: 700;
+  font-size: .82rem;
 }
 .dir { text-align: right; }
 td.receita { color: var(--receita); font-weight: 600; }
@@ -2094,3 +2095,24 @@ body.menu-min .paleta-painel { left: calc(100% + 8px); bottom: 0; }
   html > :not(head):not(body) { display: none !important; }
   body > :not(header):not(main):not(dialog) { display: none !important; }
 }
+
+/* Cadastros > Contas: barra com o % de cada saldo sobre o total disponível (mais forte = maior fatia) */
+td.col-perc { min-width: 190px; white-space: nowrap; }
+td.col-perc > * { vertical-align: middle; }
+.barra-perc {
+  display: inline-block;
+  width: 120px;
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--texto-suave) 18%, transparent);
+  overflow: hidden;
+  margin-right: 8px;
+}
+.barra-perc > i { display: block; height: 100%; border-radius: inherit; background: var(--cor-perc); }
+.barra-perc.baixo      { --cor-perc: #94a3b8; }   /* menos de 10% */
+.barra-perc.medio      { --cor-perc: #38bdf8; }   /* 10% a 25% */
+.barra-perc.alto       { --cor-perc: #3b82f6; }   /* 25% a 50% */
+.barra-perc.muito-alto { --cor-perc: #16a34a; }   /* 50% ou mais */
+.texto-perc { display: inline-block; min-width: 48px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+td.perc-fora { color: var(--texto-suave); }
+@media print { .barra-perc { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

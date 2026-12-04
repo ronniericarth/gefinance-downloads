@@ -29,6 +29,36 @@ async function api(url, opcoes = {}) {
 }
 
 /* ------------------------------------------------- definição dos cadastros */
+const PCT = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+// faixa de cor pelo tamanho do percentual: quanto maior, mais forte
+function faixaPercentual(p) {
+  if (p >= 50) return 'muito-alto';
+  if (p >= 25) return 'alto';
+  if (p >= 10) return 'medio';
+  return 'baixo';
+}
+
+function barraPercentual(td, item) {
+  const p = item.percentual;
+  if (p == null) {
+    td.textContent = '–';
+    td.title = item.ativa ? 'Saldo zerado ou negativo: fica fora do total disponível' : 'Conta inativa: fica fora do total disponível';
+    td.classList.add('perc-fora');
+    return;
+  }
+  const barra = document.createElement('span');
+  barra.className = 'barra-perc ' + faixaPercentual(p);
+  const preenchida = document.createElement('i');
+  preenchida.style.width = Math.max(p, 1.5).toFixed(2) + '%';
+  barra.appendChild(preenchida);
+  const texto = document.createElement('span');
+  texto.className = 'texto-perc';
+  texto.textContent = PCT.format(p) + '%';
+  td.title = `${PCT.format(p)}% do total disponível nas contas ativas`;
+  td.append(barra, texto);
+}
+
 const simNao = v => (v ? 'Sim' : 'Não');
 const textoAgencia = a => (a.descricao ? `${a.descricao} (${a.numero})` : a.numero);
 
@@ -51,8 +81,15 @@ const ENTIDADES = {
       ['numero', 'Número'],
       ['agencia', 'Agência'],
       ['saldo', 'Saldo atual', v => BRL.format(v), 'dir'],
+      ['percentual', '% do total disponível', null, 'col-perc', barraPercentual],
       ['ativa', 'Ativa', simNao]
     ],
+    // % de cada saldo sobre o total disponível (soma dos saldos positivos das contas ativas)
+    preparar: lista => {
+      const total = lista.reduce((s, c) => s + (c.ativa && c.saldo > 0 ? c.saldo : 0), 0);
+      lista.forEach(c => { c.percentual = total > 0 && c.ativa && c.saldo > 0 ? c.saldo / total * 100 : null; });
+      return total;
+    },
     campos: [
       { nome: 'nome', rotulo: 'Nome', tipo: 'text', obrigatorio: true, max: 100 },
       { nome: 'numero', rotulo: 'Número da conta', tipo: 'text', obrigatorio: true, max: 30, meia: true },
@@ -126,6 +163,7 @@ const ENTIDADES = {
 let chaveAtual = null;
 let entidade = null;
 let itens = [];
+let totalDisponivel = null;   // contas: soma dos saldos positivos das contas ativas
 let editando = null;
 
 /* ------------------------------------------------------------------- menu */
@@ -322,6 +360,7 @@ function avisoPainel(texto, ok = false) {
 async function carregar() {
   try {
     itens = await api(entidade.url);
+    totalDisponivel = entidade.preparar ? entidade.preparar(itens) : null;
     desenharTabela();
   } catch (e) {
     avisoPainel(e.message);
@@ -335,10 +374,11 @@ function desenharTabela() {
   tbody.replaceChildren();
 
   const trh = document.createElement('tr');
-  entidade.colunas.forEach(([, rotulo, , classe]) => {
+  entidade.colunas.forEach(([campo, rotulo, , classe]) => {
     const th = document.createElement('th');
     th.textContent = rotulo;
     if (classe) th.className = classe;
+    if (campo === 'percentual' && totalDisponivel != null) th.title = `Total disponível: ${BRL.format(totalDisponivel)}`;
     trh.appendChild(th);
   });
   const thAcoes = document.createElement('th');
@@ -361,11 +401,12 @@ function desenharTabela() {
   itens.forEach(item => {
     const tr = document.createElement('tr');
 
-    entidade.colunas.forEach(([campo, , formatar, classe]) => {
+    entidade.colunas.forEach(([campo, , formatar, classe, desenhar]) => {
       const td = document.createElement('td');
       const valor = item[campo];
-      td.textContent = valor == null ? '' : (formatar ? formatar(valor) : String(valor));
       if (classe) td.className = classe;
+      if (desenhar) desenhar(td, item);
+      else td.textContent = valor == null ? '' : (formatar ? formatar(valor) : String(valor));
       if (campo === 'saldo' && valor < 0) td.classList.add('neg');
       tr.appendChild(td);
     });
