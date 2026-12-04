@@ -191,15 +191,26 @@ async function carregar() {
     aviso('avisoPagina', '');
     const d = await api(`${URL_BASE}?${q}`);
     itens = d.itens;
+    // "Todas" com mais do que o limite: o servidor manda os mais antigos (quase sempre já pagos) e as pendentes
+    // ficavam de fora, inclusive no agrupamento por Situação. Nesse caso busca as pendentes e as quitadas
+    // separadamente: todas as pendentes (até o limite) + as quitadas mais recentes (até o limite).
+    let infoTodas = '';
+    if (q.get('situacao') === 'todas' && d.quantidade > d.limite) {
+      const de = s => { const q2 = new URLSearchParams(q); q2.set('situacao', s); return api(`${URL_BASE}?${q2}`); };
+      const [pend, quit] = await Promise.all([de('pendentes'), de('quitadas')]);
+      itens = [...pend.itens, ...quit.itens].sort((a, b) => (a.vencimento || '').localeCompare(b.vencimento || '') || a.id - b.id);
+      infoTodas = `Mostrando ${pend.quantidade > pend.limite ? `as ${pend.limite} primeiras` : `todas as ${pend.quantidade}`} pendentes ` +
+        `e ${quit.quantidade > quit.limite ? `as ${quit.limite} quitadas mais recentes` : `as ${quit.quantidade} quitadas`}, de ${d.quantidade}. Use os filtros para refinar.`;
+    }
     // quem foi quitado/estornado por outro caminho sai da seleção; o resto permanece
     itens.forEach(i => { if (i.quitada) selecionados.delete(i.id); });
 
     $('vTotal').textContent = BRL.format(d.total);
     $('vQuantidade').textContent = d.quantidade;
     $('vVencidas').textContent = d.vencidas;
-    $('infoLimite').textContent = d.quantidade > d.limite
+    $('infoLimite').textContent = infoTodas || (d.quantidade > d.limite
       ? `Mostrando os ${d.limite} primeiros de ${d.quantidade}. Use os filtros para refinar.`
-      : '';
+      : '');
     desenharTabela();
     atualizarLote();
   } catch (e) {
