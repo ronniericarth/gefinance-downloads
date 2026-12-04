@@ -791,8 +791,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     aviso('avisoPagina', 'Não foi possível carregar contas e categorias: ' + e.message);
   }
 
+  // a tela sempre abre sem agrupamento e com as pendentes: o agrupamento vale só enquanto a tela está aberta
+  try { localStorage.removeItem(`gf.agrupar.${TIPO}`); } catch { /* sem armazenamento */ }
   criarAgrupamento();
-  if (agrupandoSituacao) $('fSituacao').value = 'todas';   // agrupamento por Situação guardado de outra visita
   atualizarRotulosData();
   ['fSituacao', 'fDe', 'fAte', 'fConta', 'fCategoria', 'fSub'].forEach(id =>
     $(id).addEventListener('change', () => {
