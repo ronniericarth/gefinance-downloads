@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Ajuda</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+</head>
+<body>
+<script src="guarda.js"></script>
+<script src="menu.js"></script>
+
+<header class="topo">
+  <div>
+    <h1 class="marca"><a href="/" aria-label="GeFinance – início"><img src="logo.png" width="36" height="36" alt=""></a><span>Ajuda</span></h1>
+    <p>Como usar cada parte do GeFinance</p>
+  </div>
+  <div class="filtros">
+    <a id="nomeUsuario" class="usuario" href="/conta.html" title="Minha conta"></a>
+    <button id="btnSair" type="button" class="secundario">Sair</button>
+  </div>
+</header>
+
+<main class="ajuda">
+  <aside class="card ajuda-indice sem-impressao" aria-label="Tópicos da ajuda">
+    <input type="search" id="buscaAjuda" placeholder="Buscar na ajuda (ex.: fatura, senha)" aria-label="Buscar na ajuda">
+    <nav id="indiceAjuda">
+      <a href="#primeiros-passos">Primeiros passos</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#lancamentos">Despesas e receitas</a>
+      <a href="#transferencias">Transferências</a>
+      <a href="#importar">Importar extrato ou fatura</a>
+      <a href="#cartao">Cartão de crédito</a>
+      <a href="#fluxo">Fluxo de caixa</a>
+      <a href="#orcamento">Orçamento</a>
+      <a href="#relatorios">Relatórios</a>
+      <a href="#cadastros">Cadastros</a>
+      <a href="#usuarios">Usuários e permissões</a>
+      <a href="#conta">Minha conta e senha</a>
+      <a href="#assinatura">Assinatura</a>
+      <a href="#meus-dados">Baixar uma cópia dos meus dados</a>
+      <a href="#celular">Usar no celular e em outros computadores</a>
+      <a href="#duvidas">Dúvidas frequentes</a>
+    </nav>
+  </aside>
+
+  <div class="ajuda-conteudo">
+    <p id="semResultado" class="aviso" hidden>Nada encontrado para essa busca. Tente outra palavra.</p>
+
+    <section class="card ajuda-secao" id="primeiros-passos">
+      <h2>Primeiros passos</h2>
+      <p>O GeFinance funciona pela internet, em qualquer navegador: computador, tablet ou celular. Não há nada para instalar.</p>
+      <ol>
+        <li><b>Crie a sua conta</b> em <b>gefinance.app.br</b>: informe o seu nome ou o da empresa, escolha o <b>nome da conta</b> e o seu e-mail. A senha de acesso chega por esse e-mail. Os primeiros <b>7 dias são grátis</b>, sem cartão (veja <a href="#assinatura">Assinatura</a>).</li>
+        <li><b>Entre</b> em <b>app.gefinance.app.br</b> com a conta, o usuário e a senha. Se ainda não tem senha, use <b>Primeiro acesso? Defina a sua senha</b> na tela de login.</li>
+        <li><b>Cadastros básicos</b>, nesta ordem (menu <b>Cadastros</b>):
+          <ol>
+            <li><b>Agências</b> do banco (pode cadastrar também direto no formulário da conta, pelo botão <b>+</b>);</li>
+            <li><b>Contas</b> (conta corrente, poupança, caixa da empresa, cartão…), com o saldo inicial;</li>
+            <li><b>Categorias e subcategorias</b> de despesas e de receitas (ex.: categoria "Moradia", subcategoria "Aluguel").</li>
+          </ol>
+        </li>
+        <li>Pronto: já pode lançar <a href="#lancamentos">despesas e receitas</a> ou <a href="#importar">importar o extrato do banco</a>.</li>
+      </ol>
+      <p class="ajuda-dica"><b>Dica:</b> o menu da esquerda pode ser recolhido em <b>Recolher menu</b>, e em <b>Tema</b> você escolhe claro, escuro ou automático (segue o aparelho).</p>
+    </section>
+
+    <section class="card ajuda-secao" id="dashboard">
+      <h2>Dashboard</h2>
+      <p>É a tela inicial: um resumo do mês escolhido. No topo, escolha a <b>conta</b> (ou todas), o <b>mês</b> e o <b>ano</b> e clique em <b>Atualizar</b>.</p>
+      <ul>
+        <li><b>Receitas</b> e <b>Despesas</b>: o que entrou e saiu de fato no mês (lançamentos quitados), comparado com o mês anterior.</li>
+        <li><b>Despesas em aberto</b> e <b>Receitas em aberto</b>: o que vence no mês e ainda não foi pago/recebido, com o que já está vencido.</li>
+        <li><b>Saldo do período</b>: receitas menos despesas do mês. <b>Comprometimento</b>: quanto da receita foi gasto.</li>
+        <li><b>Despesas com cartão</b>: veja <a href="#cartao">Cartão de crédito</a>.</li>
+        <li><b>Saldo atual</b> e <b>Saldo por conta</b>: o saldo de hoje. O botão do <b>olho</b> esconde os valores (útil com outras pessoas olhando a tela).</li>
+        <li><b>Próximos vencimentos</b>: o que está vencido e o que vence nos próximos 7 dias.</li>
+        <li>Gráficos: <b>Receitas x Despesas</b> dos últimos meses e <b>Despesas por categoria</b>.</li>
+      </ul>
+    </section>
+
+    <section class="card ajuda-secao" id="lancamentos">
+      <h2>Despesas e receitas</h2>
+      <p>As duas telas funcionam do mesmo jeito (menu <b>Despesas</b> ou <b>Receitas</b>).</p>
+      <h3>Lançar</h3>
+      <ol>
+        <li>Clique em <b>Novo</b>.</li>
+        <li>Escolha a <b>conta</b>, a <b>categoria</b> e a <b>subcategoria</b> (se faltar alguma, o botão <b>+</b> ao lado cadastra na hora), informe o <b>documento</b> (ex.: número do boleto, nota), o <b>valor</b> e o <b>vencimento</b>.</li>
+        <li>Em <b>Situação</b>, deixe <b>Pendente</b> para pagar/receber depois, ou marque como já paga/recebida.</li>
+        <li><b>Salvar</b>.</li>
+      </ol>
+      <h3>Pagar ou receber</h3>
+      <ul>
+        <li>Na linha do lançamento, clique em <b>Pagar</b> (ou <b>Receber</b>), confira a data e o valor e confirme. O saldo da conta é atualizado.</li>
+        <li>Vários de uma vez: marque as caixas das linhas e use o botão <b>Pagar selecionadas</b> (ou <b>Receber selecionadas</b>), que aparece no topo da lista.</li>
+        <li>Pagou errado? Use <b>Estornar</b>: o lançamento volta a ficar pendente e o saldo volta ao que era.</li>
+        <li>Se o pagamento deixar a conta negativa, o sistema avisa e pede confirmação.</li>
+      </ul>
+      <h3>Parcelas e contas fixas</h3>
+      <p>Em <b>Replicar</b> (na linha do lançamento), informe quantas parcelas adicionais criar: o GeFinance repete o lançamento nos meses seguintes, com o mesmo dia de vencimento. Serve para compras parceladas e para contas que se repetem (aluguel, internet…).</p>
+      <h3>Procurar</h3>
+      <p>Use os filtros do topo: período de vencimento, conta, categoria, subcategoria e situação (pendentes, quitadas, vencidas ou todas). Os cards mostram o total, a quantidade e quantas estão vencidas no filtro.</p>
+    </section>
+
+    <section class="card ajuda-secao" id="transferencias">
+      <h2>Transferências</h2>
+      <p>Para mover dinheiro entre as suas contas (ex.: da conta corrente para a poupança, ou sacar para o caixa): escolha a conta de <b>débito (origem)</b>, a de <b>crédito (destino)</b>, a <b>data</b> e o <b>valor</b> e clique em <b>Transferir</b>.</p>
+      <p>A transferência não é despesa nem receita: só muda o saldo das duas contas. As últimas transferências aparecem logo abaixo. Para corrigir uma transferência errada, faça outra no sentido contrário.</p>
+    </section>
+
+    <section class="card ajuda-secao" id="importar">
+      <h2>Importar extrato ou fatura</h2>
+      <p>Em vez de digitar, traga os lançamentos do arquivo que o banco fornece (menu <b>Importar extrato</b>). Aceita:</p>
+      <ul>
+        <li><b>OFX</b> (o mais completo: quase todos os bancos oferecem em "Exportar extrato");</li>
+        <li><b>CSV</b> (planilha em texto) de qualquer banco;</li>
+        <li><b>PDF</b> do extrato ou da fatura <i>gerado pelo banco</i>. PDF escaneado ou foto não funciona. Se o PDF tiver senha, abra-o, use "Imprimir &gt; Salvar como PDF" e importe a cópia.</li>
+      </ul>
+      <ol>
+        <li><b>Escolha o que importar</b> (despesas ou receitas) e o arquivo.</li>
+        <li><b>Confira o extrato</b> e escolha a <b>conta de destino</b> (o GeFinance sugere a conta pelo número, quando o arquivo informa).</li>
+        <li><b>Classifique</b>: escolha a categoria e a subcategoria de cada linha (ou marque várias e use <b>Aplicar</b> para todas de uma vez), desmarque o que não quer trazer e clique em <b>Importar marcadas</b>.</li>
+      </ol>
+      <p>Lançamentos que já foram importados antes aparecem como <b>Já importado</b> e ficam desmarcados: pode importar o mesmo arquivo (ou um período que se sobrepõe) sem duplicar.</p>
+      <p class="ajuda-dica"><b>Atenção:</b> importe cada período sempre no mesmo formato (só OFX, ou só PDF). Um lançamento que entrou pelo OFX não é reconhecido se vier depois pelo PDF.</p>
+    </section>
+
+    <section class="card ajuda-secao" id="cartao">
+      <h2>Cartão de crédito</h2>
+      <h3>Importar a fatura</h3>
+      <p>Na importação, a fatura (PDF ou CSV) é reconhecida sozinha. Se não for, marque <b>Fatura de cartão de crédito</b>. Na fatura, as compras viram despesas e os pagamentos/estornos ficam de fora. Escolha a data das despesas:</p>
+      <ul>
+        <li><b>a data de cada compra</b>, para ver quando gastou; ou</li>
+        <li><b>o vencimento da fatura</b>, para o fluxo de caixa mostrar o dinheiro saindo no dia em que a fatura é paga (a data da compra fica anotada na descrição).</li>
+      </ul>
+      <p>As compras entram como pendentes; pague-as quando pagar a fatura (<a href="#lancamentos">pagar várias de uma vez</a>).</p>
+      <h3>Card e relatório</h3>
+      <p>O card <b>Despesas com cartão</b> do dashboard e o relatório <b>Despesas com cartão de crédito</b> consideram as despesas de categorias que tenham <b>"Cartão"</b> ou <b>"Cartões"</b> no nome. Para usar, crie uma categoria por cartão, como "Cartão Nubank" e "Cartão Itaú", e lance (ou importe) as compras nelas.</p>
+    </section>
+
+    <section class="card ajuda-secao" id="fluxo">
+      <h2>Fluxo de caixa</h2>
+      <p>Mostra, dia a dia, tudo o que entrou e saiu (lançamentos quitados e transferências) num período, com o <b>saldo anterior</b>, as <b>entradas</b>, as <b>saídas</b> e o <b>saldo final</b>. Escolha o período (<b>De</b> e <b>Até</b>) e, se quiser, uma conta: com uma conta só, funciona como o extrato dela.</p>
+      <p>Use <b>Exportar CSV</b> para abrir no Excel ou <b>Imprimir</b> para papel ou PDF.</p>
+    </section>
+
+    <section class="card ajuda-secao" id="orcamento">
+      <h2>Orçamento</h2>
+      <p>Defina quanto pretende gastar por categoria em cada mês e acompanhe o quanto já foi lançado.</p>
+      <ol>
+        <li>Escolha o <b>mês</b> e o <b>ano</b>.</li>
+        <li>Digite o valor planejado de cada categoria (deixe em branco as que não quer controlar) e clique em <b>Salvar orçamento</b>.</li>
+      </ol>
+      <ul>
+        <li><b>Copiar mês anterior</b>: traz os valores do mês passado.</li>
+        <li><b>Repetir até dezembro</b>: usa os valores deste mês em todos os meses seguintes do ano.</li>
+        <li>A barra de <b>Uso</b> fica amarela perto do limite e vermelha quando passa do orçado. O realizado conta as despesas com vencimento no mês, pagas ou não.</li>
+        <li>O relatório <b>Orçado x realizado</b> mostra o ano inteiro.</li>
+      </ul>
+    </section>
+
+    <section class="card ajuda-secao" id="relatorios">
+      <h2>Relatórios</h2>
+      <p>Escolha o relatório, preencha os filtros que ele pede (período, situação, conta, categoria…) e clique em <b>Gerar</b>. Todos podem ser <b>exportados em CSV</b> (para o Excel) ou <b>impressos / salvos em PDF</b>.</p>
+      <ul>
+        <li><b>Despesas</b>: relação de despesas; por categoria; por subcategoria; dez maiores gastos; despesas com cartão de crédito; por mês.</li>
+        <li><b>Receitas</b>: relação de receitas; por categoria; por conta bancária; por mês.</li>
+        <li><b>Comparativos</b>: comparativo mensal do que está em aberto; contas a pagar e a receber por mês; receitas x despesas realizadas.</li>
+        <li><b>Gerencial</b>: DRE gerencial (resultado por categoria); projeção de fluxo de caixa; contas a pagar e a receber por faixa de vencimento; orçado x realizado.</li>
+        <li><b>Contas</b>: demonstrativo de transferências; fluxo de caixa e extrato por conta.</li>
+      </ul>
+    </section>
+
+    <section class="card ajuda-secao" id="cadastros">
+      <h2>Cadastros</h2>
+      <p>No menu <b>Cadastros</b>, escolha à esquerda o que quer cadastrar e use <b>Novo</b>, <b>Editar</b> e <b>Excluir</b>.</p>
+      <ul>
+        <li><b>Contas</b>: nome, número, agência e saldo inicial (com a data desse saldo). Se a agência ainda não existir, clique no <b>+</b> ao lado do campo Agência para cadastrá-la sem sair do formulário. Uma conta que não é mais usada pode ser desativada (em vez de excluída), para não aparecer nas listas.</li>
+        <li><b>Agências</b>: número, descrição (ex.: "Banco do Brasil – Centro") e telefone.</li>
+        <li><b>Categorias e subcategorias</b> de despesas e de receitas: como você quer agrupar os lançamentos nos relatórios.</li>
+      </ul>
+      <p><b>Não dá para excluir</b> um item que já tem lançamentos (o sistema avisa). Para juntar duas categorias, use <b>Substituir</b> na que vai sair: todos os lançamentos passam para a outra, e depois a antiga pode ser excluída.</p>
+    </section>
+
+    <section class="card ajuda-secao" id="usuarios">
+      <h2>Usuários e permissões</h2>
+      <p>Só o administrador vê esta parte (Cadastros &gt; <b>Usuários</b>).</p>
+      <ul>
+        <li><b>Novo usuário</b>: nome, login e e-mail. Defina uma senha ou deixe em branco para o sistema mandar uma senha temporária por e-mail. Quem recebe senha temporária cria a própria senha no primeiro login.</li>
+        <li><b>Permissões</b>: escolha o que o usuário pode <b>ver</b>, <b>incluir</b>, <b>alterar</b> e <b>excluir</b> em cada área (despesas, receitas, relatórios…). Os atalhos marcam tudo, ou só ver.</li>
+        <li><b>Administrador</b> tem acesso total e gerencia os outros usuários.</li>
+        <li>Para bloquear alguém, desmarque <b>Ativo</b>.</li>
+        <li><b>Senha temporária</b>: gera e envia por e-mail uma nova senha (para quem esqueceu).</li>
+      </ul>
+    </section>
+
+    <section class="card ajuda-secao" id="conta">
+      <h2>Minha conta e senha</h2>
+      <p>Para trocar a senha, abra <b>Cadastros</b> e, no grupo <b>Acesso</b>, clique em <b>Minha senha</b> (ou clique no seu nome, no canto superior direito): informe a atual e a nova (mínimo de 8 caracteres), duas vezes.</p>
+      <p>Esqueceu a senha? Na tela de login, use <b>Esqueci a senha</b>: uma senha temporária chega no seu e-mail. Também dá para pedir ao administrador uma <b>senha temporária</b>.</p>
+      <p>Por segurança, depois de várias senhas erradas seguidas o acesso fica bloqueado por alguns minutos; a tela de login mostra quanto tempo falta.</p>
+    </section>
+
+    <section class="card ajuda-secao" id="assinatura">
+      <h2>Assinatura</h2>
+      <ul>
+        <li><b>Teste grátis</b>: a conta funciona completa por 7 dias, sem cartão. O menu mostra quantos dias faltam. Nenhum dado é perdido quando o teste termina.</li>
+        <li><b>Assinar</b>: no menu, abra <b>Assinatura</b> (só o administrador), escolha o plano <b>mensal</b> ou <b>anual</b> e pague. O pagamento é feito pelo Mercado Pago (cartão, Pix ou boleto); os dados do cartão não passam pelo GeFinance. Assim que o pagamento é aprovado, a conta é liberada sozinha.</li>
+        <li>A tela <b>Assinatura</b> mostra o plano e até quando a conta está paga. Perto do vencimento, o menu avisa.</li>
+      </ul>
+    </section>
+
+
+    <section class="card ajuda-secao" id="meus-dados">
+      <h2>Baixar uma cópia dos meus dados</h2>
+      <p>Em <b>Sistema &gt; Meus dados</b> (só administrador) você gera um arquivo <code>.gefmig</code> com tudo o que está
+        na conta: contas, lançamentos, cadastros, orçamentos, usuários e permissões. Serve para guardar uma cópia sua ou
+        para levar os dados para outra conta do GeFinance.</p>
+      <ul>
+        <li><b>Gerar a cópia</b>: abra Meus dados e clique em <b>Gerar e baixar o arquivo</b>.</li>
+        <li><b>Levar para outra conta</b>: entre na outra conta, abra Meus dados, escolha o arquivo e clique em <b>Importar</b>.
+          Depois você entra com <b>o mesmo usuário e a mesma senha de antes</b>, e sua equipe mantém as permissões que tinha.</li>
+      </ul>
+      <p class="ajuda-dica"><b>Só em conta vazia:</b> a importação só é aceita numa conta sem nenhum lançamento ou cadastro.
+        É essa regra que torna impossível apagar meses de trabalho enviando um arquivo antigo por engano. A importação
+        acontece de uma vez só: se algo falhar no meio, nada é gravado.</p>
+    </section>
+
+
+    <section class="card ajuda-secao" id="celular">
+      <h2>Usar no celular e em outros computadores</h2>
+      <ul>
+        <li>Abra <b>app.gefinance.app.br</b> no navegador de qualquer aparelho e entre com o mesmo usuário e senha. Os dados são os mesmos em todos.</li>
+        <li><b>App no celular</b>: com a assinatura em dia, o menu mostra <b>App no celular</b>, que explica como pôr o GeFinance na tela inicial. Ele abre em tela cheia, como um aplicativo, sem baixar nada na loja.</li>
+        <li>O sistema é atualizado sozinho: as novidades aparecem para todos, sem instalar nada.</li>
+      </ul>
+    </section>
+
+    <section class="card ajuda-secao" id="duvidas">
+      <h2>Dúvidas frequentes</h2>
+      <h3>O saldo da conta não bate com o do banco</h3>
+      <p>Confira o <b>saldo inicial</b> e a data dele no cadastro da conta, se há despesas/receitas do período ainda <b>pendentes</b> que já foram pagas no banco, e use o <b>Fluxo de caixa</b> filtrado pela conta para comparar dia a dia com o extrato.</p>
+      <h3>Uma tela aparece com "Acesso não liberado"</h3>
+      <p>O seu usuário não tem permissão para ela. Fale com o administrador (Cadastros &gt; Usuários &gt; Permissões).</p>
+      <h3>A importação não reconheceu o arquivo</h3>
+      <p>Prefira o OFX. No caso de CSV, a primeira linha da tabela precisa ter os títulos das colunas (Data, Descrição, Valor). No caso de PDF, use o gerado pelo banco (não escaneado) e sem senha. Planilhas do Excel (.xlsx): salve como CSV antes.</p>
+      <h3>Esqueci a senha do administrador e não há outro administrador</h3>
+      <p>Use <b>Esqueci a senha</b> na tela de login: a senha temporária vai para o e-mail do administrador. Se o e-mail não chegar (olhe também o spam), fale com o suporte do GeFinance.</p>
+    </section>
+  </div>
+</main>
+
+<script src="ajuda.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="gf-modulo" content="cadastros|admin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Cadastros</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+</head>
+<body>
+<script src="guarda.js"></script>
+<script src="menu.js"></script>
+
+<header class="topo">
+  <div>
+    <h1 class="marca"><a href="/" aria-label="GeFinance – início"><img src="logo.png" width="36" height="36" alt=""></a><span>Cadastros</span></h1>
+    <nav class="nav">
+      <a href="/">Dashboard</a>
+      <a href="/lancamentos.html?tipo=despesas">Despesas</a>
+      <a href="/lancamentos.html?tipo=receitas">Receitas</a>
+      <a href="/transferencias.html">Transferências</a>
+      <a href="/fluxo.html">Fluxo de caixa</a>
+      <a href="/importacao.html">Importar extrato</a>
+      <a href="/relatorios.html">Relatórios</a>
+      <a href="/cadastros.html" class="ativo">Cadastros</a>
+    </nav>
+  </div>
+  <div class="filtros">
+    <a id="nomeUsuario" class="usuario" href="/conta.html" title="Minha conta"></a>
+    <button id="btnSair" type="button" class="secundario">Sair</button>
+  </div>
+</header>
+
+<main class="cadastros">
+  <aside class="card menu" id="menu" aria-label="Cadastros"></aside>
+
+  <section class="card painel">
+    <div class="painel-topo">
+      <h2 id="tituloPainel"></h2>
+      <button id="btnNovo" type="button" class="btn-novo" data-perm="cadastros.incluir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>Novo</span></button>
+    </div>
+    <div id="avisoPainel" class="aviso" hidden></div>
+    <div class="tabela-wrap grande">
+      <table>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form id="form" novalidate>
+    <h3 id="tituloForm"></h3>
+    <div id="campos" class="grade-campos"></div>
+    <div id="erroForm" class="aviso" role="alert" hidden></div>
+    <div class="acoes">
+      <button type="button" id="btnCancelar" class="secundario">Cancelar</button>
+      <button type="submit" id="btnSalvar">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- cadastro rápido (ex.: nova agência a partir do formulário da conta), sem fechar o formulário de baixo -->
+<dialog id="dlgRapido">
+  <form id="formRapido" novalidate>
+    <h3 id="tituloRapido"></h3>
+    <div id="camposRapido" class="grade-campos"></div>
+    <div id="erroRapido" class="aviso" role="alert" hidden></div>
+    <p class="dica link-rapido"><a href="#" id="linkRapidoCompleto">Ir para o cadastro completo</a>
+      <small class="var">(fecha os formulários abertos)</small></p>
+    <div class="acoes">
+      <button type="button" id="btnCancelarRapido" class="secundario">Cancelar</button>
+      <button type="submit" id="btnSalvarRapido">Cadastrar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Acesso › Minha senha -->
+<dialog id="dlgSenha">
+  <form id="formSenha" novalidate>
+    <h3>Trocar a minha senha</h3>
+    <div class="campo"><label for="sAtual">Senha atual *</label>
+      <input id="sAtual" type="password" autocomplete="current-password"></div>
+    <div class="campo"><label for="sNova">Nova senha * <small class="var">(mínimo de 8 caracteres)</small></label>
+      <input id="sNova" type="password" autocomplete="new-password"></div>
+    <div class="campo"><label for="sConf">Confirmar a nova senha *</label>
+      <input id="sConf" type="password" autocomplete="new-password"></div>
+    <div id="erroSenha" class="aviso" role="alert" hidden></div>
+    <div id="okSenha" class="aviso ok" role="status" hidden></div>
+    <div class="acoes">
+      <button type="button" id="btnFecharSenha" class="secundario">Fechar</button>
+      <button type="submit" id="btnSalvarSenha">Alterar senha</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgTrocar">
+  <form id="formTrocar" novalidate>
+    <h3>Substituir</h3>
+    <p id="resumoTroca" class="dica"></p>
+    <div class="campo"><label for="tDestino">Passar os lançamentos para *</label><select id="tDestino"></select></div>
+    <div id="erroTroca" class="aviso" role="alert" hidden></div>
+    <div class="acoes">
+      <button type="button" id="btnCancelarTroca" class="secundario">Cancelar</button>
+      <button type="submit" id="btnConfirmarTroca">Substituir</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgPerm" class="dlg-perm">
+  <form id="formPerm" novalidate>
+    <h3 id="tituloPerm">Permissões</h3>
+    <p class="dica">Marque o que este usuário pode fazer em cada área. Quem pode incluir, alterar ou excluir também pode ver.
+      Administradores têm acesso total e são os únicos que gerenciam usuários e permissões.</p>
+    <div id="avisoAdminPerm" class="aviso ok" hidden>Este usuário é administrador: tem acesso total. Para limitar, desmarque "Administrador" no cadastro dele.</div>
+    <div class="atalhos-perm">
+      <span>Atalhos:</span>
+      <button type="button" class="secundario mini" data-atalho="nada">Nenhum acesso</button>
+      <button type="button" class="secundario mini" data-atalho="ver">Somente visualizar</button>
+      <button type="button" class="secundario mini" data-atalho="tudo">Acesso total</button>
+    </div>
+    <div class="tabela-wrap">
+      <table class="tabela-perm">
+        <thead>
+          <tr><th>Área do sistema</th><th>Ver</th><th>Incluir</th><th>Alterar</th><th>Excluir</th></tr>
+        </thead>
+        <tbody id="tbPerm"></tbody>
+      </table>
+    </div>
+    <div id="erroPerm" class="aviso" role="alert" hidden></div>
+    <div class="acoes">
+      <button type="button" id="btnCancelarPerm" class="secundario">Cancelar</button>
+      <button type="submit" id="btnSalvarPerm">Salvar permissões</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="dialogo.js"></script>
+<script src="cadastros.js"></script>
+</body>
+</html>
