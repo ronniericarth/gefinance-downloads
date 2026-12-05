@@ -84,6 +84,7 @@ const ENTIDADES = {
       ['percentual', '% do total disponível', null, 'col-perc', barraPercentual],
       ['ativa', 'Ativa', simNao]
     ],
+    filtroAtivas: true,
     // % de cada saldo sobre o total disponível (soma dos saldos positivos das contas ativas)
     preparar: lista => {
       const total = lista.reduce((s, c) => s + (c.ativa && c.saldo > 0 ? c.saldo : 0), 0);
@@ -346,7 +347,33 @@ async function selecionar(chave) {
   txt.textContent = entidade.titulo;
   titulo.appendChild(txt);
   avisoPainel('');
+  $('pesquisa').value = '';
+  $('soAtivas').checked = false;
+  $('rotSoAtivas').hidden = !entidade.filtroAtivas;
   await carregar();
+}
+
+/* ------------------------------------------------- pesquisa e "somente ativas" */
+const semAcento = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+// texto que a linha mostra, coluna a coluna (é nele que a pesquisa procura)
+function textoDaLinha(item) {
+  return semAcento(entidade.colunas.map(([campo, , formatar]) => {
+    const v = item[campo];
+    if (v == null || campo === 'percentual') return '';
+    return formatar ? formatar(v) : String(v);
+  }).join(' '));
+}
+
+function itensVisiveis() {
+  const termos = semAcento($('pesquisa').value).split(/\s+/).filter(Boolean);
+  const soAtivas = entidade.filtroAtivas && $('soAtivas').checked;
+  return itens.filter(item => {
+    if (soAtivas && !item.ativa) return false;
+    if (!termos.length) return true;
+    const texto = textoDaLinha(item);
+    return termos.every(t => texto.includes(t));
+  });
 }
 
 function avisoPainel(texto, ok = false) {
@@ -387,18 +414,21 @@ function desenharTabela() {
   trh.appendChild(thAcoes);
   thead.appendChild(trh);
 
-  if (!itens.length) {
+  const lista = itensVisiveis();
+  if (!lista.length) {
     const tr = document.createElement('tr');
     const td = document.createElement('td');
     td.colSpan = entidade.colunas.length + 1;
     td.className = 'vazio-td';
-    td.textContent = 'Nenhum registro cadastrado';
+    td.textContent = !itens.length ? 'Nenhum registro cadastrado'
+      : $('pesquisa').value.trim() ? 'Nenhum cadastro encontrado para esta pesquisa'
+      : 'Nenhuma conta ativa cadastrada';
     tr.appendChild(td);
     tbody.appendChild(tr);
     return;
   }
 
-  itens.forEach(item => {
+  lista.forEach(item => {
     const tr = document.createElement('tr');
 
     entidade.colunas.forEach(([campo, , formatar, classe, desenhar]) => {
@@ -731,6 +761,8 @@ $('form').addEventListener('submit', async e => {
 
 $('btnCancelar').addEventListener('click', () => $('dlg').close());
 $('btnNovo').addEventListener('click', () => abrirForm(null));
+$('pesquisa').addEventListener('input', () => desenharTabela());
+$('soAtivas').addEventListener('change', () => desenharTabela());
 
 /* ----------------------------------- cadastro rápido (ex.: agência na conta) */
 let rapido = null;   // { chave, select, dicaVazio }

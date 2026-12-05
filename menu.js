@@ -29,6 +29,7 @@
     entrada: '<circle cx="12" cy="12" r="10"/><polyline points="8 12 12 16 16 12"/><line x1="12" y1="8" x2="12" y2="16"/>',
     saida: '<circle cx="12" cy="12" r="10"/><polyline points="16 12 12 8 8 12"/><line x1="12" y1="16" x2="12" y2="8"/>',
     ok: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+    sino: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
     ajuda: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
     backup: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
     atualizar: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
@@ -458,6 +459,127 @@
     filtros.insertBefore(a, usuario || null);
   }
 
+  /* ---------- sino no topo: despesas e receitas vencidas ou vencendo ---------- */
+  const DIAS_SINO = 3;            // mesmo prazo do aviso após o login
+  const PAGINAS_SEM_SINO = ['/login.html', '/trocar-senha.html', '/cadastro.html', '/instalar.html'];
+
+  function sinoNotificacoes() {
+    const filtros = document.querySelector('.topo .filtros');
+    if (!filtros || filtros.querySelector('.btn-sino') || PAGINAS_SEM_SINO.includes(location.pathname)) return;
+
+    const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+    const el = (tag, classe, texto) => {
+      const e = document.createElement(tag);
+      if (classe) e.className = classe;
+      if (texto !== undefined) e.textContent = texto;     // sempre texto: nada do banco vira HTML
+      return e;
+    };
+
+    const caixa = el('div', 'sino-caixa sem-impressao');
+    caixa.hidden = true;                 // só aparece depois que a consulta responder
+    const botao = el('button', 'btn-sino');
+    botao.type = 'button';
+    botao.setAttribute('aria-haspopup', 'true');
+    botao.setAttribute('aria-expanded', 'false');
+    botao.appendChild(svg('sino'));
+    const contador = el('span', 'sino-contador');
+    contador.hidden = true;
+    contador.setAttribute('aria-hidden', 'true');   // o número já vai no rótulo do botão
+    const painel = el('div', 'sino-painel');
+    painel.hidden = true;
+    painel.setAttribute('role', 'dialog');
+    painel.setAttribute('aria-label', 'Vencimentos');
+    caixa.append(botao, contador, painel);
+    const ajuda = filtros.querySelector('.btn-ajuda');
+    const usuario = filtros.querySelector('.usuario');
+    filtros.insertBefore(caixa, ajuda || usuario || null);
+
+    let dados = null;
+
+    function abrir(sim) {
+      painel.hidden = !sim;
+      botao.setAttribute('aria-expanded', String(sim));
+      if (sim) desenhar();
+    }
+    botao.addEventListener('click', e => { e.stopPropagation(); abrir(painel.hidden); });
+    document.addEventListener('click', e => { if (!painel.hidden && !caixa.contains(e.target)) abrir(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !painel.hidden) { abrir(false); botao.focus(); } });
+
+    const hoje = () => { const h = new Date(); h.setHours(0, 0, 0, 0); return h; };
+    const dias = iso => { const [a, m, d] = iso.split('-').map(Number); return Math.round((new Date(a, m - 1, d) - hoje()) / 864e5); };
+
+    function bloco(classe, rotulo, qtd, valor, qtdVencidas, href) {
+      const b = el('a', 'sino-bloco ' + classe);
+      b.href = href;
+      b.append(el('span', 'rotulo', rotulo), el('strong', '', BRL.format(valor)),
+        el('span', 'qtd', qtdVencidas ? `${qtd} no total, ${qtdVencidas} vencido(s)` : `${qtd} no total`));
+      return b;
+    }
+
+    function desenhar() {
+      painel.replaceChildren();
+      painel.appendChild(el('h3', '', 'Vencimentos'));
+      const r = dados;
+      const total = r ? r.resumo.qtdPagar + r.resumo.qtdReceber : 0;
+      if (!total) {
+        painel.appendChild(el('p', 'sino-vazio', `Nada vencido nem vencendo nos próximos ${DIAS_SINO} dias.`));
+        return;
+      }
+      const rs = r.resumo;
+      const resumo = el('div', 'sino-resumo');
+      if (rs.qtdPagar) resumo.appendChild(bloco('pagar', 'A pagar', rs.qtdPagar, rs.aPagar, rs.qtdVencidoPagar, '/lancamentos.html?tipo=despesas'));
+      if (rs.qtdReceber) resumo.appendChild(bloco('receber', 'A receber', rs.qtdReceber, rs.aReceber, rs.qtdVencidoReceber, '/lancamentos.html?tipo=receitas'));
+      painel.appendChild(resumo);
+
+      const lista = el('ul', 'sino-lista');
+      r.itens.forEach(v => {
+        const n = dias(v.vencimento);
+        const li = el('li');
+        const a = el('a');
+        a.href = `/lancamentos.html?tipo=${v.tipo}`;
+        const etq = el('span', 'etiqueta ' + (n < 0 ? 'vencida' : n === 0 ? 'hoje' : 'breve'),
+                       n < 0 ? `há ${-n} dia(s)` : n === 0 ? 'hoje' : `em ${n} dia(s)`);
+        const desc = el('span', 'desc');
+        desc.append(el('span', 'tipo ' + v.tipo, v.tipo === 'receitas' ? 'Receita' : 'Despesa'),
+                    el('span', 'texto', v.descricao || ''));
+        desc.title = `${v.descricao} · ${v.conta} · vencimento ${v.vencimento.split('-').reverse().join('/')}`;
+        a.append(etq, desc, el('span', 'valor ' + v.tipo, BRL.format(v.valor)));
+        li.appendChild(a);
+        lista.appendChild(li);
+      });
+      painel.appendChild(lista);
+      const restantes = total - r.itens.length;
+      if (restantes > 0) painel.appendChild(el('p', 'dica', `e mais ${restantes} lançamento(s).`));
+    }
+
+    async function atualizar() {
+      let r;
+      try {
+        const resp = await fetch(`/api/vencimentos?dias=${DIAS_SINO}`);
+        if (!resp.ok) return;
+        r = await resp.json();
+      } catch { return; }
+      if (!r || !r.resumo || r.semPermissao) { caixa.hidden = true; return; }
+      dados = r;
+      const rs = r.resumo;
+      const total = rs.qtdPagar + rs.qtdReceber;
+      const vencidas = rs.qtdVencidoPagar + rs.qtdVencidoReceber;
+      contador.hidden = !total;
+      contador.textContent = total > 99 ? '99+' : String(total);
+      contador.classList.toggle('vencidas', vencidas > 0);
+      const texto = !total ? 'Sem vencimentos nos próximos dias'
+        : vencidas ? `${total} vencimento(s), ${vencidas} vencido(s)` : `${total} vencimento(s) nos próximos ${DIAS_SINO} dias`;
+      botao.title = texto;
+      botao.setAttribute('aria-label', 'Notificações: ' + texto);
+      caixa.hidden = false;
+      if (!painel.hidden) desenhar();
+    }
+
+    atualizar();
+    setInterval(() => { if (!document.hidden) atualizar(); }, 5 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
+  }
+
   /* ---------- faixa da demonstração online ---------- */
   function faixaDemonstracao() {
     fetch('/api/demonstracao').then(r => (r.ok ? r.json() : null)).then(d => {
@@ -475,6 +597,7 @@
   function iniciar() {
     montar();
     botaoAjuda();
+    sinoNotificacoes();
     decorarCards();
     avisoVencimentos();
     avisoAtualizacao();

@@ -40,7 +40,14 @@
   <section class="card painel">
     <div class="painel-topo">
       <h2 id="tituloPainel"></h2>
-      <button id="btnNovo" type="button" class="btn-novo" data-perm="cadastros.incluir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>Novo</span></button>
+      <div class="painel-ferramentas">
+        <label class="pesquisa-cad">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="pesquisa" type="search" placeholder="Pesquisar" aria-label="Pesquisar nos cadastros" autocomplete="off">
+        </label>
+        <label id="rotSoAtivas" class="so-ativas" hidden><input id="soAtivas" type="checkbox"> Somente ativas</label>
+        <button id="btnNovo" type="button" class="btn-novo" data-perm="cadastros.incluir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>Novo</span></button>
+      </div>
     </div>
     <div id="avisoPainel" class="aviso" hidden></div>
     <div class="tabela-wrap grande">
