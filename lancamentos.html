@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="gf-modulo" content="@tipo">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Lançamentos</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+</head>
+<body>
+<script src="guarda.js"></script>
+<script src="menu.js"></script>
+
+<header class="topo">
+  <div>
+    <h1 class="marca"><a href="/" aria-label="GeFinance – início"><img src="logo.png" width="36" height="36" alt=""></a><span id="tituloPagina">Lançamentos</span></h1>
+    <nav class="nav">
+      <a href="/">Dashboard</a>
+      <a href="/lancamentos.html?tipo=despesas">Despesas</a>
+      <a href="/lancamentos.html?tipo=receitas">Receitas</a>
+      <a href="/transferencias.html">Transferências</a>
+      <a href="/fluxo.html">Fluxo de caixa</a>
+      <a href="/importacao.html">Importar extrato</a>
+      <a href="/relatorios.html">Relatórios</a>
+      <a href="/cadastros.html">Cadastros</a>
+    </nav>
+  </div>
+  <div class="filtros">
+    <a id="nomeUsuario" class="usuario" href="/conta.html" title="Minha conta"></a>
+    <button id="btnSair" type="button" class="secundario">Sair</button>
+  </div>
+</header>
+
+<main>
+  <div id="avisoPagina" class="aviso" hidden></div>
+
+  <!-- filtros -->
+  <section class="card barra-filtros">
+    <div class="filtro">
+      <label for="fSituacao">Situação</label>
+      <select id="fSituacao">
+        <option value="pendentes">Pendentes</option>
+        <option value="vencidas">Vencidas</option>
+        <option value="quitadas">Quitadas</option>
+        <option value="todas">Todas</option>
+      </select>
+    </div>
+    <div class="filtro">
+      <label for="fDe" id="lblDe">Vencimento de</label>
+      <input type="date" id="fDe">
+    </div>
+    <div class="filtro">
+      <label for="fAte" id="lblAte">Vencimento até</label>
+      <input type="date" id="fAte">
+    </div>
+    <div class="filtro">
+      <label for="fConta">Conta</label>
+      <select id="fConta"></select>
+    </div>
+    <div class="filtro">
+      <label for="fCategoria">Categoria</label>
+      <select id="fCategoria"></select>
+    </div>
+    <div class="filtro">
+      <label for="fSub">Subcategoria</label>
+      <select id="fSub"></select>
+    </div>
+    <div class="filtro">
+      <label for="fBusca">Documento</label>
+      <input type="search" id="fBusca" placeholder="Buscar…" autocomplete="off">
+    </div>
+    <div class="filtro botoes">
+      <button id="btnLimpar" type="button" class="secundario">Limpar</button>
+      <button id="btnExportar" type="button" class="secundario" title="Baixar a lista filtrada (abre no Excel)">Exportar</button>
+      <button id="btnNovo" type="button" data-perm="@tipo.incluir">Novo</button>
+    </div>
+  </section>
+
+  <!-- resumo do que está filtrado -->
+  <section class="cards tres">
+    <article class="card saldo" data-icone="cifrao">
+      <h3 id="tituloTotal">Total</h3>
+      <strong id="vTotal">–</strong>
+      <small id="infoLimite" class="var"></small>
+    </article>
+    <article class="card saldo" data-icone="lista">
+      <h3>Quantidade</h3>
+      <strong id="vQuantidade">–</strong>
+    </article>
+    <article class="card alerta" data-icone="alerta">
+      <h3>Vencidas</h3>
+      <strong id="vVencidas">–</strong>
+      <small class="var">pendentes com vencimento anterior a hoje</small>
+    </article>
+  </section>
+
+  <section class="card">
+    <div id="barraLote" class="barra-lote" hidden>
+      <span id="textoLote"></span>
+      <div>
+        <button id="btnLimparSelecao" type="button" class="secundario mini">Limpar seleção</button>
+        <button id="btnLote" type="button" class="mini" data-perm="@tipo.editar"></button>
+      </div>
+    </div>
+    <div id="faixaAgrupar"></div>
+    <div class="tabela-wrap grande">
+      <table>
+        <thead>
+          <tr id="cabecalhoTabela">
+            <th class="chk" data-perm="@tipo.editar"><input type="checkbox" id="chkTodos" aria-label="Selecionar todas as pendentes"></th>
+            <th data-agrupar="mes">Vencimento</th>
+            <th data-agrupar="conta">Conta</th>
+            <th data-agrupar="categoria">Categoria</th>
+            <th data-agrupar="subcategoria">Subcategoria</th>
+            <th>Documento</th>
+            <th class="dir">Valor</th>
+            <th data-agrupar="situacao">Situação</th>
+            <th class="dir">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- cadastro rápido de categoria / subcategoria (abre por cima do lançamento) -->
+<dialog id="dlgNovoCad" class="dlg-pequeno">
+  <form id="formNovoCad" novalidate>
+    <h3 id="tituloNovoCad"></h3>
+    <div class="campo"><label for="ncNome" id="rotuloNovoCad">Nome *</label><input id="ncNome" type="text" maxlength="100" autocomplete="off"></div>
+    <div id="erroNovoCad" class="aviso" role="alert" hidden></div>
+    <p class="dica"><a id="linkCadCompleto" href="/cadastros.html" target="_blank" rel="noopener">Abrir o cadastro completo em outra aba</a></p>
+    <div class="acoes">
+      <button type="button" class="secundario" data-fechar="dlgNovoCad">Cancelar</button>
+      <button type="submit" id="btnSalvarNovoCad">Cadastrar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- novo / editar -->
+<dialog id="dlgLanc">
+  <form id="formLanc" novalidate>
+    <h3 id="tituloLanc"></h3>
+    <div class="campo"><label for="lConta">Conta *</label><select id="lConta"></select>
+      <small id="lSaldo" class="var" aria-live="polite"></small></div>
+    <div class="grade-2">
+    <div class="campo"><label for="lCategoria">Categoria *</label>
+      <div class="com-botao">
+        <select id="lCategoria"></select>
+        <button type="button" class="secundario btn-mais" data-novo="cat" data-perm="cadastros.incluir"
+                title="Cadastrar nova categoria" aria-label="Cadastrar nova categoria">+</button>
+      </div></div>
+    <div class="campo"><label for="lSub">Subcategoria *</label>
+      <div class="com-botao">
+        <select id="lSub"></select>
+        <button type="button" class="secundario btn-mais" data-novo="sub" data-perm="cadastros.incluir"
+                title="Cadastrar nova subcategoria" aria-label="Cadastrar nova subcategoria">+</button>
+      </div></div>
+    </div>
+    <div class="grade-2">
+    <div class="campo"><label for="lValor">Valor *</label><input id="lValor" type="text" data-moeda inputmode="decimal"></div>
+    <div class="campo"><label for="lVenc">Vencimento *</label><input id="lVenc" type="date"></div>
+    </div>
+    <div class="grade-2">
+    <div class="campo"><label for="lDoc">Documento</label><input id="lDoc" type="text" maxlength="100" placeholder="Nota, boleto, recibo…"></div>
+    <div class="campo" id="campoSituacao"><label for="lSituacao">Situação</label>
+      <select id="lSituacao">
+        <option value="pendente" selected>Pendente</option>
+        <option value="pago" id="opPago">Pago</option>
+      </select>
+      <small id="dicaSituacao" class="var dica-situacao" hidden></small>
+    </div>
+    </div>
+    <div id="erroLanc" class="aviso" role="alert" hidden></div>
+    <div class="acoes">
+      <button type="button" class="secundario" data-fechar="dlgLanc">Cancelar</button>
+      <button type="submit" id="btnSalvarLanc">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- quitar -->
+<dialog id="dlgQuitar">
+  <form id="formQuitar" novalidate>
+    <h3 id="tituloQuitar"></h3>
+    <p id="resumoQuitar" class="dica"></p>
+    <div class="campo"><label for="qData" id="lblQData">Data *</label><input id="qData" type="date"></div>
+    <div class="campo"><label for="qValor">Valor *</label><input id="qValor" type="text" data-moeda></div>
+    <div class="campo"><label for="qConta">Conta *</label><select id="qConta"></select></div>
+    <div id="erroQuitar" class="aviso" role="alert" hidden></div>
+    <div class="acoes">
+      <button type="button" class="secundario" data-fechar="dlgQuitar">Cancelar</button>
+      <button type="submit" id="btnConfirmarQuitar">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- quitar em lote -->
+<dialog id="dlgLote">
+  <form id="formLote" novalidate>
+    <h3 id="tituloLote"></h3>
+    <p id="resumoLote" class="dica"></p>
+    <div class="campo"><label for="lData" id="lblLData">Data *</label><input id="lData" type="date"></div>
+    <p class="dica">Cada lançamento é quitado pelo valor e conta já cadastrados. Os que não estiverem mais pendentes são ignorados.</p>
+    <div id="erroLote" class="aviso" role="alert" hidden></div>
+    <div class="acoes">
+      <button type="button" class="secundario" data-fechar="dlgLote">Cancelar</button>
+      <button type="submit" id="btnConfirmarLote">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- replicar -->
+<dialog id="dlgReplicar">
+  <form id="formReplicar" novalidate>
+    <h3>Replicar em parcelas mensais</h3>
+    <p id="resumoReplicar" class="dica"></p>
+    <div class="campo"><label for="rQtd">Quantas parcelas adicionais? *</label>
+      <input id="rQtd" type="number" min="1" max="120" step="1"></div>
+    <p id="previaReplicar" class="dica"></p>
+    <div id="erroReplicar" class="aviso" role="alert" hidden></div>
+    <div class="acoes">
+      <button type="button" class="secundario" data-fechar="dlgReplicar">Cancelar</button>
+      <button type="submit" id="btnConfirmarReplicar">Criar parcelas</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="dialogo.js"></script>
+<script src="agrupar.js"></script>
+<script src="lancamentos.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Ativação</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+</head>
+<body class="pagina-login">
+<script src="guarda.js"></script>
+
+<main class="login-card larga">
+  <img class="logo-login" src="logo.png" width="64" height="64" alt="">
+  <h1>Ativação do GeFinance</h1>
+  <p id="subtitulo">Verificando a licença…</p>
+
+  <div id="painelLicenca" class="painel-licenca" hidden></div>
+
+  <!-- comprar / renovar: planos no site e e-mail com o código da instalação -->
+  <section id="blocoCompra" class="bloco-compra" hidden>
+    <p id="textoCompra">Para comprar ou renovar: escolha o plano no site, pague e envie o comprovante com o código desta
+      instalação por e-mail ou pelo WhatsApp. A chave de liberação chega no seu e-mail.</p>
+    <div class="acoes-compra">
+      <a id="lnkComprar" class="botao-link primario" target="_blank" rel="noopener">Ver planos e comprar</a>
+      <a id="lnkEmail" class="botao-link">Enviar código por e-mail</a>
+      <a id="lnkZap" class="botao-link" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </section>
+
+  <label for="idInstalacao">Código desta instalação (envie ao fornecedor para receber a chave)</label>
+  <div class="id-instalacao">
+    <code id="idInstalacao">…</code>
+    <button type="button" id="btnCopiar" class="secundario">Copiar</button>
+  </div>
+
+  <form id="formAtivar" novalidate>
+    <label for="chave">Chave de liberação</label>
+    <textarea id="chave" spellcheck="false" autocomplete="off" placeholder="GF1.…"></textarea>
+
+    <div id="erro" class="aviso" role="alert" hidden></div>
+    <div id="ok" class="aviso ok" role="status" hidden></div>
+
+    <button id="btnAtivar" type="submit">Ativar</button>
+  </form>
+
+  <!-- versão instalada x última publicada (só com sessão aberta e licença ativa) -->
+  <section id="blocoAtualizacao" class="bloco-atualizacao" hidden>
+    <h2>Atualizações</h2>
+    <div id="infoAtualizacao" class="painel-licenca"></div>
+    <p id="statusAtualizacao" class="status-atualizacao" role="status"></p>
+    <div class="acoes-atualizacao">
+      <button type="button" id="btnVerificar" class="secundario" hidden>Verificar agora</button>
+      <a id="lnkBaixar" class="botao-link" target="_blank" rel="noopener" hidden>Baixar</a>
+    </div>
+  </section>
+
+  <div class="links">
+    <a href="/login.html">Ir para o login</a>
+  </div>
+</main>
+
+<script src="ativacao.js"></script>
+</body>
+</html>

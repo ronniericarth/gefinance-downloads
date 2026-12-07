@@ -2195,3 +2195,12 @@ dialog#dlgNovoCad {
 .btn-importar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 #erroImportar:not([hidden]) { margin-bottom: 12px; }
 @media (max-width: 640px) { .btn-importar { width: 100%; justify-content: center; } }
+
+/* Ícones automáticos dos botões de ação (icones-botoes.js) */
+button.com-icone-auto, a.botao-link.com-icone-auto { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.com-icone-auto > svg.icone-auto {
+  width: 1.05em; height: 1.05em; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+}
+button.mini.com-icone-auto { gap: 5px; }
+@media print { svg.icone-auto { display: none; } }

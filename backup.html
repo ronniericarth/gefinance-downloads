@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="gf-modulo" content="admin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Backup</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+</head>
+<body>
+<script src="guarda.js"></script>
+<script src="menu.js"></script>
+
+<header class="topo">
+  <div>
+    <h1 class="marca"><a href="/" aria-label="GeFinance – início"><img src="logo.png" width="36" height="36" alt=""></a><span>Backup</span></h1>
+  </div>
+  <div class="filtros">
+    <a id="nomeUsuario" class="usuario" href="/conta.html" title="Minha conta"></a>
+    <button id="btnSair" type="button" class="secundario">Sair</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" style="max-width:760px">
+    <h3 class="titulo-secao">Onde guardar os backups</h3>
+    <p class="dica">O GeFinance faz um backup automático todos os dias às 12:30 (com o computador ligado). Para se proteger
+      de defeito no disco, roubo ou vírus, escolha uma pasta em <b>outro disco</b> (HD externo, pendrive, pasta de rede) e,
+      de vez em quando, baixe um backup e guarde fora deste computador.</p>
+    <div id="estado" class="painel-licenca">Carregando…</div>
+
+    <form id="formBackup" novalidate style="margin-top:16px">
+      <div class="campo"><label for="pasta">Pasta dos backups (caminho completo; deixe em branco para usar a pasta padrão)</label>
+        <div class="linha-pasta">
+          <input id="pasta" type="text" spellcheck="false" autocomplete="off">
+          <button type="button" id="btnProcurar" class="secundario">Procurar…</button>
+        </div></div>
+      <div class="campo" style="max-width:260px"><label for="dias">Guardar os backups por (dias)</label>
+        <input id="dias" type="number" min="1" max="3650" step="1"></div>
+      <p class="dica" id="dicaPasta"></p>
+      <div id="erro" class="aviso" role="alert" hidden></div>
+      <div id="ok" class="aviso ok" role="status" hidden></div>
+      <div class="acoes">
+        <button type="button" id="btnPadrao" class="secundario">Usar a pasta padrão</button>
+        <button type="submit" id="btnSalvar">Salvar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" style="max-width:760px">
+    <div class="card-topo">
+      <h3 class="titulo-secao">Backups guardados</h3>
+      <button type="button" id="btnAgora">Fazer backup agora</button>
+    </div>
+    <div id="erroAgora" class="aviso" role="alert" hidden></div>
+    <div id="okAgora" class="aviso ok" role="status" hidden></div>
+    <div class="tabela-wrap grande">
+      <table>
+        <thead><tr><th>Arquivo</th><th>Data</th><th class="dir">Tamanho</th><th></th></tr></thead>
+        <tbody id="lista"><tr><td colspan="4" class="vazio-td">Carregando…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="dica" style="margin-top:12px">Para restaurar um backup, use <b>Restaurar backup do GeFinance</b> no menu Iniciar
+      (Windows) ou <code>sudo gefinance-restaurar</code> (Linux). Veja a <a href="/ajuda.html#backup">ajuda</a>.</p>
+  </section>
+</main>
+
+<!-- escolher a pasta: navega pelas pastas como o serviço do GeFinance as vê (é ele quem grava o backup) -->
+<dialog id="dlgPastas" class="dlg-pastas">
+  <form id="formPastas" method="dialog" novalidate>
+    <h3>Escolher a pasta dos backups</h3>
+    <div class="nav-pastas">
+      <button type="button" id="btnSubir" class="secundario" title="Pasta de cima" aria-label="Pasta de cima">↑</button>
+      <button type="button" id="btnDiscos" class="secundario">Discos</button>
+      <input id="endereco" type="text" spellcheck="false" autocomplete="off" aria-label="Caminho da pasta">
+      <button type="button" id="btnIr" class="secundario">Ir</button>
+    </div>
+    <ul id="listaPastas" class="lista-pastas" role="listbox" aria-label="Pastas"></ul>
+    <div id="novaPastaLinha" class="nova-pasta" hidden>
+      <input id="nomeNovaPasta" type="text" placeholder="Nome da nova pasta" autocomplete="off" aria-label="Nome da nova pasta">
+      <button type="button" id="btnCriarPasta">Criar</button>
+      <button type="button" id="btnCancelarNova" class="secundario">Cancelar</button>
+    </div>
+    <div id="erroPastas" class="aviso" role="alert" hidden></div>
+    <div id="estadoPasta" class="estado-pasta" hidden>
+      <p id="estadoPastaTexto"></p>
+      <div id="liberarPasta" class="liberar" hidden>
+        <code id="comandoLiberar"></code>
+        <button type="button" id="btnCopiarComando" class="secundario">Copiar</button>
+      </div>
+    </div>
+    <p class="dica" id="dicaPastas" style="margin:10px 0 0"></p>
+    <div class="acoes acoes-pastas">
+      <button type="button" id="btnNovaPasta" class="secundario">Nova pasta</button>
+      <span class="espaco"></span>
+      <button type="button" id="btnCancelarPastas" class="secundario">Cancelar</button>
+      <button type="button" id="btnEscolher">Usar esta pasta</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="backup.js"></script>
+</body>
+</html>

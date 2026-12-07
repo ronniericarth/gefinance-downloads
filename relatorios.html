@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="gf-modulo" content="relatorios">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Relatórios</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="lib/chart.umd.min.js"></script>
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+</head>
+<body>
+<script src="guarda.js"></script>
+<script src="menu.js"></script>
+
+<header class="topo sem-impressao">
+  <div>
+    <h1 class="marca"><a href="/" aria-label="GeFinance – início"><img src="logo.png" width="36" height="36" alt=""></a><span>Relatórios</span></h1>
+    <nav class="nav">
+      <a href="/">Dashboard</a>
+      <a href="/lancamentos.html?tipo=despesas">Despesas</a>
+      <a href="/lancamentos.html?tipo=receitas">Receitas</a>
+      <a href="/transferencias.html">Transferências</a>
+      <a href="/fluxo.html">Fluxo de caixa</a>
+      <a href="/importacao.html">Importar extrato</a>
+      <a href="/relatorios.html" class="ativo">Relatórios</a>
+      <a href="/cadastros.html">Cadastros</a>
+    </nav>
+  </div>
+  <div class="filtros">
+    <a id="nomeUsuario" class="usuario" href="/conta.html" title="Minha conta"></a>
+    <button id="btnSair" type="button" class="secundario">Sair</button>
+  </div>
+</header>
+
+<main>
+  <div id="avisoPagina" class="aviso" role="alert" hidden></div>
+
+  <section class="card barra-filtros sem-impressao">
+    <div class="filtro" style="flex-basis:280px">
+      <label for="fRel">Relatório</label>
+      <select id="fRel"></select>
+    </div>
+    <div class="filtro" data-p="periodo"><label for="fDe">De *</label><input type="date" id="fDe"></div>
+    <div class="filtro" data-p="periodo"><label for="fAte">Até *</label><input type="date" id="fAte"></div>
+    <div class="filtro" data-p="horizonte">
+      <label for="fDias">Horizonte (a partir de hoje)</label>
+      <select id="fDias">
+        <option value="30">30 dias</option>
+        <option value="60">60 dias</option>
+        <option value="90" selected>90 dias</option>
+        <option value="180">180 dias</option>
+        <option value="365">12 meses</option>
+      </select>
+    </div>
+    <div class="filtro" data-p="ano"><label for="fAno">Ano *</label><input type="number" id="fAno" min="2000" max="2100"></div>
+    <div class="filtro" data-p="situacao">
+      <label for="fSit">Situação</label>
+      <select id="fSit">
+        <option value="geral">Todas</option>
+        <option value="pendentes">Em aberto</option>
+        <option value="pagas">Quitadas</option>
+      </select>
+    </div>
+    <div class="filtro" data-p="conta"><label for="fConta">Conta</label><select id="fConta"></select></div>
+    <div class="filtro" data-p="categoria"><label for="fCat">Categoria</label><select id="fCat"></select></div>
+    <div class="filtro" data-p="subcategoria"><label for="fSub">Subcategoria</label><select id="fSub"></select></div>
+    <div class="filtro botoes">
+      <button id="btnGerar" type="button">Gerar</button>
+      <button id="btnExportar" type="button" class="secundario" disabled>Exportar CSV</button>
+      <button id="btnImprimir" type="button" class="secundario" disabled>Imprimir / PDF</button>
+    </div>
+  </section>
+  <p id="descRel" class="dica sem-impressao" style="margin-top:12px"></p>
+
+  <section id="resultado" class="card" hidden>
+    <h2 id="relTitulo" style="margin:0"></h2>
+    <p id="relSub" class="dica" style="margin:4px 0 14px"></p>
+    <div id="relAviso" class="aviso" hidden></div>
+    <div id="relGrafico" class="chart-wrap" style="height:320px;margin-bottom:16px" hidden>
+      <canvas id="cvs"></canvas>
+    </div>
+    <div class="tabela-wrap grande" style="max-height:none">
+      <table>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+        <tfoot id="tfoot"></tfoot>
+      </table>
+    </div>
+    <p id="relRodape" class="dica" style="margin-top:12px"></p>
+  </section>
+</main>
+
+<script src="relatorios.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="gf-modulo" content="orcamento">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Orçamento</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+</head>
+<body>
+<script src="guarda.js"></script>
+<script src="menu.js"></script>
+
+<header class="topo">
+  <div>
+    <h1 class="marca"><a href="/" aria-label="GeFinance – início"><img src="logo.png" width="36" height="36" alt=""></a><span>Orçamento</span></h1>
+    <p>Quanto planeja gastar em cada categoria e quanto já foi lançado no mês</p>
+  </div>
+  <div class="filtros">
+    <a id="nomeUsuario" class="usuario" href="/conta.html" title="Minha conta"></a>
+    <button id="btnSair" type="button" class="secundario">Sair</button>
+  </div>
+</header>
+
+<main>
+  <div id="avisoPagina" class="aviso" role="alert" hidden></div>
+  <div id="okPagina" class="aviso ok" role="status" hidden></div>
+
+  <section class="card barra-filtros sem-impressao">
+    <div class="filtro" style="flex:0 0 170px"><label for="selMes">Mês</label><select id="selMes"></select></div>
+    <div class="filtro" style="flex:0 0 110px"><label for="selAno">Ano</label><select id="selAno"></select></div>
+    <div class="filtro botoes">
+      <button id="btnSalvar" type="button" disabled data-perm="orcamento.editar">Salvar orçamento</button>
+      <button id="btnCopiar" type="button" class="secundario" data-perm="orcamento.editar">Copiar mês anterior</button>
+      <button id="btnReplicar" type="button" class="secundario" data-perm="orcamento.editar">Repetir até dezembro</button>
+      <a class="botao-link secundario" href="/relatorios.html?r=orcado-realizado" data-perm="relatorios">Relatório do ano</a>
+    </div>
+  </section>
+
+  <section class="cards quatro">
+    <article class="card saldo" data-icone="orcamento"><h3>Orçado no mês</h3><strong id="vOrcado">–</strong><small id="infoOrcado" class="var"></small></article>
+    <article class="card despesa" data-icone="despesas"><h3>Realizado</h3><strong id="vRealizado">–</strong><small id="infoRealizado" class="var"></small></article>
+    <article class="card receita" data-icone="carteira"><h3>Disponível</h3><strong id="vDisponivel">–</strong><small id="infoDisponivel" class="var"></small></article>
+    <article class="card alerta" data-icone="pizza"><h3>Uso do orçamento</h3><strong id="vUso">–</strong><div class="barra"><div id="barraUso"></div></div></article>
+  </section>
+
+  <section class="card tabela">
+    <div class="card-topo">
+      <h3>Categorias de despesa</h3>
+      <span id="pendente" class="dica" hidden>Há alterações não salvas</span>
+    </div>
+    <p class="dica" style="margin:4px 0 12px">Digite o valor planejado para cada categoria. Deixe em branco as categorias sem orçamento.
+      O realizado considera as despesas com vencimento no mês, quitadas ou não.</p>
+    <div class="tabela-wrap grande">
+      <table class="tabela-orc">
+        <thead>
+          <tr><th>Categoria</th><th class="dir">Orçado</th><th class="dir">Realizado</th><th class="dir">Já pago</th>
+              <th class="dir">Disponível</th><th style="width:22%">Uso</th></tr>
+        </thead>
+        <tbody id="tbOrc"></tbody>
+        <tfoot id="tfOrc"></tfoot>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="dialogo.js"></script>
+<script src="orcamento.js"></script>
+</body>
+</html>

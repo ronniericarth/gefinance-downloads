@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Senha temporária</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+</head>
+<body class="pagina-login">
+<script src="guarda.js"></script>
+
+<main class="login-card">
+  <img class="logo-login" src="logo.png" width="64" height="64" alt="">
+  <h1>Senha temporária</h1>
+  <p>Informe o seu usuário ou e-mail. Enviaremos uma senha temporária, válida por 48 horas, para o e-mail cadastrado.</p>
+
+  <form id="form" novalidate>
+    <label for="ident">Usuário ou e-mail</label>
+    <input id="ident" type="text" maxlength="120" autocomplete="username" required autofocus>
+
+    <div id="erro" class="aviso" role="alert" hidden></div>
+    <div id="ok" class="aviso ok" role="status" hidden></div>
+
+    <button id="btnEnviar" type="submit">Enviar senha temporária</button>
+  </form>
+
+  <div class="links"><a href="/login.html">Voltar ao login</a></div>
+</main>
+
+<script src="esqueci-senha.js"></script>
+</body>
+</html>

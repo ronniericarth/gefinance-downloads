@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Minha conta</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+</head>
+<body>
+<script src="guarda.js"></script>
+<script src="menu.js"></script>
+
+<header class="topo">
+  <div>
+    <h1 class="marca"><a href="/" aria-label="GeFinance – início"><img src="logo.png" width="36" height="36" alt=""></a><span>Minha conta</span></h1>
+    <nav class="nav">
+      <a href="/">Dashboard</a>
+      <a href="/lancamentos.html?tipo=despesas">Despesas</a>
+      <a href="/lancamentos.html?tipo=receitas">Receitas</a>
+      <a href="/transferencias.html">Transferências</a>
+      <a href="/fluxo.html">Fluxo de caixa</a>
+      <a href="/importacao.html">Importar extrato</a>
+      <a href="/relatorios.html">Relatórios</a>
+      <a href="/cadastros.html">Cadastros</a>
+    </nav>
+  </div>
+  <div class="filtros">
+    <a id="nomeUsuario" class="usuario" href="/conta.html" title="Minha conta"></a>
+    <button id="btnSair" type="button" class="secundario">Sair</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" style="max-width:460px">
+    <h3 class="titulo-secao">Alterar senha</h3>
+    <form id="formSenha" novalidate>
+      <div class="campo"><label for="sAtual">Senha atual *</label>
+        <input id="sAtual" type="password" autocomplete="current-password"></div>
+      <div class="campo"><label for="sNova">Nova senha * (mínimo de 8 caracteres)</label>
+        <input id="sNova" type="password" autocomplete="new-password"></div>
+      <div class="campo"><label for="sConf">Confirmar nova senha *</label>
+        <input id="sConf" type="password" autocomplete="new-password"></div>
+      <div id="erroSenha" class="aviso" role="alert" hidden></div>
+      <div id="okSenha" class="aviso ok" role="status" hidden></div>
+      <div class="acoes"><button type="submit" id="btnSalvar">Alterar senha</button></div>
+    </form>
+  </section>
+</main>
+
+<script src="conta.js"></script>
+</body>
+</html>

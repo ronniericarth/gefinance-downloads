@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="gf-modulo" content="fluxo">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Fluxo de caixa</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+</head>
+<body>
+<script src="guarda.js"></script>
+<script src="menu.js"></script>
+
+<header class="topo sem-impressao">
+  <div>
+    <h1 class="marca"><a href="/" aria-label="GeFinance – início"><img src="logo.png" width="36" height="36" alt=""></a><span>Fluxo de caixa</span></h1>
+    <nav class="nav">
+      <a href="/">Dashboard</a>
+      <a href="/lancamentos.html?tipo=despesas">Despesas</a>
+      <a href="/lancamentos.html?tipo=receitas">Receitas</a>
+      <a href="/transferencias.html">Transferências</a>
+      <a href="/fluxo.html" class="ativo">Fluxo de caixa</a>
+      <a href="/importacao.html">Importar extrato</a>
+      <a href="/relatorios.html">Relatórios</a>
+      <a href="/cadastros.html">Cadastros</a>
+    </nav>
+  </div>
+  <div class="filtros">
+    <a id="nomeUsuario" class="usuario" href="/conta.html" title="Minha conta"></a>
+    <button id="btnSair" type="button" class="secundario">Sair</button>
+  </div>
+</header>
+
+<main>
+  <div id="avisoPagina" class="aviso" hidden></div>
+
+  <section class="card barra-filtros sem-impressao">
+    <div class="filtro">
+      <label for="fDe">De *</label>
+      <input type="date" id="fDe">
+    </div>
+    <div class="filtro">
+      <label for="fAte">Até *</label>
+      <input type="date" id="fAte">
+    </div>
+    <div class="filtro">
+      <label for="fConta">Conta</label>
+      <select id="fConta"></select>
+    </div>
+    <div class="filtro">
+      <label for="fTamanho">Linhas por página</label>
+      <select id="fTamanho">
+        <option value="50">50</option>
+        <option value="100">100</option>
+        <option value="200">200</option>
+        <option value="500">500</option>
+      </select>
+    </div>
+    <div class="filtro botoes">
+      <button id="btnExportar" type="button" class="secundario">Exportar CSV</button>
+      <button id="btnImprimir" type="button" class="secundario">Imprimir</button>
+    </div>
+  </section>
+
+  <!-- cabeçalho que só aparece na impressão -->
+  <div class="so-impressao">
+    <h2>Fluxo de caixa</h2>
+    <p id="subtituloImpressao"></p>
+  </div>
+
+  <section class="cards quatro">
+    <article class="card saldo" data-icone="historico">
+      <h3>Saldo anterior</h3>
+      <strong id="vSaldoAnterior">–</strong>
+      <small class="var">antes do início do período</small>
+    </article>
+    <article class="card receita" data-icone="entrada">
+      <h3>Entradas</h3>
+      <strong id="vEntradas">–</strong>
+    </article>
+    <article class="card despesa" data-icone="saida">
+      <h3>Saídas</h3>
+      <strong id="vSaidas">–</strong>
+    </article>
+    <article class="card saldo" data-icone="carteira">
+      <h3>Saldo final</h3>
+      <strong id="vSaldoFinal">–</strong>
+      <small id="infoQtd" class="var"></small>
+    </article>
+  </section>
+
+  <section class="card">
+    <div id="faixaAgrupar" class="sem-impressao"></div>
+    <p id="infoAgrupado" class="dica" hidden></p>
+    <div class="tabela-wrap grande">
+      <table>
+        <thead>
+          <tr id="cabecalhoTabela">
+            <th data-agrupar="dia">Data</th>
+            <th data-agrupar="conta">Conta</th>
+            <th>Descrição</th>
+            <th data-agrupar="categoria">Categoria</th>
+            <th data-agrupar="subcategoria">Subcategoria</th>
+            <th class="dir">Entrada</th>
+            <th class="dir">Saída</th>
+            <th class="dir">Saldo</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="paginacao sem-impressao" id="paginacao">
+      <button id="btnAnterior" type="button" class="secundario mini">‹ Anterior</button>
+      <span id="infoPagina"></span>
+      <button id="btnProxima" type="button" class="secundario mini">Próxima ›</button>
+    </div>
+  </section>
+</main>
+
+<script src="agrupar.js"></script>
+<script src="fluxo.js"></script>
+</body>
+</html>

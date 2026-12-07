@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="gf-modulo" content="transferencias">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Transferências</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+</head>
+<body>
+<script src="guarda.js"></script>
+<script src="menu.js"></script>
+
+<header class="topo">
+  <div>
+    <h1 class="marca"><a href="/" aria-label="GeFinance – início"><img src="logo.png" width="36" height="36" alt=""></a><span>Transferências entre contas</span></h1>
+    <nav class="nav">
+      <a href="/">Dashboard</a>
+      <a href="/lancamentos.html?tipo=despesas">Despesas</a>
+      <a href="/lancamentos.html?tipo=receitas">Receitas</a>
+      <a href="/transferencias.html" class="ativo">Transferências</a>
+      <a href="/fluxo.html">Fluxo de caixa</a>
+      <a href="/importacao.html">Importar extrato</a>
+      <a href="/relatorios.html">Relatórios</a>
+      <a href="/cadastros.html">Cadastros</a>
+    </nav>
+  </div>
+  <div class="filtros">
+    <a id="nomeUsuario" class="usuario" href="/conta.html" title="Minha conta"></a>
+    <button id="btnSair" type="button" class="secundario">Sair</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" data-perm="transferencias.incluir">
+    <h3 class="titulo-secao">Nova transferência</h3>
+    <form id="formTransf" class="grade-form grade-transf" novalidate>
+      <div class="campo">
+        <label for="tOrigem">Débito (origem) *</label>
+        <select id="tOrigem"></select>
+        <small id="saldoOrigem" class="var"></small>
+      </div>
+      <div class="campo">
+        <label for="tDestino">Crédito (destino) *</label>
+        <select id="tDestino"></select>
+        <small id="saldoDestino" class="var"></small>
+      </div>
+      <div class="campo">
+        <label for="tData">Data *</label>
+        <input id="tData" type="date">
+      </div>
+      <div class="campo">
+        <label for="tValor">Valor *</label>
+        <input id="tValor" type="text" data-moeda>
+      </div>
+      <div class="campo botao-form">
+        <label aria-hidden="true">&nbsp;</label>
+        <button type="submit" id="btnTransferir">Transferir</button>
+      </div>
+    </form>
+    <div id="erroTransf" class="aviso" role="alert" hidden></div>
+    <div id="okTransf" class="aviso ok" role="status" hidden></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h3 class="titulo-secao">Últimas transferências</h3>
+    <div class="tabela-wrap grande">
+      <table>
+        <thead>
+          <tr><th>Data</th><th>Conta</th><th>Descrição</th><th class="dir">Valor</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="dialogo.js"></script>
+<script src="transferencias.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – App no celular</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+</head>
+<body>
+<script src="guarda.js"></script>
+<script src="menu.js"></script>
+
+<header class="topo">
+  <div>
+    <h1 class="marca"><a href="/" aria-label="GeFinance – início"><img src="logo.png" width="36" height="36" alt=""></a><span>App no celular</span></h1>
+  </div>
+  <div class="filtros">
+    <a id="nomeUsuario" class="usuario" href="/conta.html" title="Minha conta"></a>
+    <button id="btnSair" type="button" class="secundario">Sair</button>
+  </div>
+</header>
+
+<main>
+  <section class="card instalar" style="max-width:640px">
+    <p id="carregando">Verificando a sua conta…</p>
+
+    <div id="semDireito" hidden>
+      <h3 class="titulo-secao">O app é para contas com assinatura</h3>
+      <p>O GeFinance no celular, com ícone na tela inicial, fica disponível quando a conta tem assinatura em dia.
+        Enquanto isso, você pode abrir este mesmo endereço no navegador do celular.</p>
+      <div class="acoes"><a class="botao-link primario" id="lnkAssinar" href="/assinatura.html">Ver a assinatura</a></div>
+    </div>
+
+    <div id="jaNoApp" hidden>
+      <h3 class="titulo-secao">Você já está usando o app</h3>
+      <p>O GeFinance está instalado neste aparelho. Para usar em outro celular, abra o endereço abaixo nele e siga os
+        passos desta tela.</p>
+    </div>
+
+    <div id="comDireito" hidden>
+      <h3 class="titulo-secao">Tenha o GeFinance na tela inicial do celular</h3>
+      <p>Ele abre em tela cheia, como um aplicativo, com os mesmos dados que você vê aqui. Não precisa baixar nada em
+        loja.</p>
+
+      <div class="instalar-agora" id="blocoBotao" hidden>
+        <button type="button" id="btnInstalar">Instalar o app</button>
+        <p class="dica" id="okInstalado" role="status" hidden>Pronto: o GeFinance foi instalado. Procure o ícone na tela
+          inicial.</p>
+      </div>
+
+      <h4>1. Abra este endereço no celular</h4>
+      <p class="endereco-conta"><code id="endereco">…</code>
+        <button type="button" id="btnCopiar" class="secundario mini">Copiar</button></p>
+      <p class="dica">Entre com o mesmo usuário e senha de sempre.</p>
+
+      <h4>2. Adicione à tela inicial</h4>
+      <div class="sistemas">
+        <div>
+          <strong>Android (Chrome)</strong>
+          <ol>
+            <li>Toque no menu <b>⋮</b>, no canto de cima.</li>
+            <li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li>
+            <li>Confirme em <b>Instalar</b>.</li>
+          </ol>
+        </div>
+        <div>
+          <strong>iPhone (Safari)</strong>
+          <ol>
+            <li>Toque em <b>Compartilhar</b>, o quadrado com a seta para cima.</li>
+            <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
+            <li>Toque em <b>Adicionar</b>.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="dica">O app mostra sempre os dados mais recentes, por isso precisa de internet para abrir.</p>
+    </div>
+  </section>
+</main>
+
+<script src="instalar.js"></script>
+</body>
+</html>

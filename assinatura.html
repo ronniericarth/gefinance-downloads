@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Assinatura</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+  <style>
+    .planos { display: grid; gap: 1rem; margin: 1.25rem 0; }
+    @media (min-width: 34rem) { .planos { grid-template-columns: 1fr 1fr } }
+    .plano { text-align: left; border: 1px solid var(--regra, #dbe3ee); border-radius: 12px; padding: 1.1rem; }
+    .plano.destaque { border-color: var(--saldo, #2459d8); border-width: 2px; }
+    .plano h3 { margin: 0 0 .15rem; font-size: 1rem; }
+    .plano .preco { font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; }
+    .plano .preco small { font-size: .9375rem; font-weight: 400; opacity: .75 }
+    .plano .obs { font-size: .875rem; opacity: .8; margin: .2rem 0 .9rem; min-height: 1.2em }
+    .plano button { width: 100% }
+    .selo { display: inline-block; font-size: .75rem; font-weight: 700; text-transform: none;
+            background: var(--realce, #e8eefb); color: var(--saldo, #2459d8);
+            border-radius: 999px; padding: .1rem .5rem; margin-left: .4rem; vertical-align: 2px }
+  </style>
+</head>
+<body class="pagina-login">
+<script src="guarda.js"></script>
+
+<main class="login-card larga">
+  <img class="logo-login" src="logo.png" width="64" height="64" alt="">
+  <h1>Assinatura do GeFinance</h1>
+  <p id="subtitulo">Verificando a sua conta…</p>
+
+  <div id="painel" class="painel-licenca" hidden></div>
+  <div id="erro" class="aviso" role="alert" hidden></div>
+
+  <section id="planos" class="planos" hidden>
+    <div class="plano">
+      <h3>Mensal</h3>
+      <p class="preco"><span id="precoMensal">—</span><small>/mês</small></p>
+      <p class="obs">Cancele quando quiser.</p>
+      <button type="button" data-plano="mensal">Assinar mensal</button>
+    </div>
+    <div class="plano destaque">
+      <h3>Anual <span class="selo" id="seloAnual" hidden></span></h3>
+      <p class="preco"><span id="precoAnual">—</span><small>/ano</small></p>
+      <p class="obs" id="obsAnual">—</p>
+      <button type="button" data-plano="anual">Pagar o plano anual</button>
+    </div>
+  </section>
+
+  <p id="indisponivel" class="dica" hidden>
+    A assinatura pelo site está sendo preparada. Fale com a gente em
+    <a href="mailto:contato@gefinance.app.br">contato@gefinance.app.br</a> ou pelo WhatsApp
+    <a href="https://wa.me/5533999359508" target="_blank" rel="noopener">(33) 99935-9508</a>
+    que liberamos a sua conta.
+  </p>
+
+  <p class="dica">O pagamento é processado pelo Mercado Pago. Os dados do seu cartão não passam pelo GeFinance.</p>
+
+  <p><a id="lnkVoltar" class="botao-link" href="/">Voltar ao sistema</a></p>
+</main>
+
+<script src="assinatura.js"></script>
+</body>
+</html>

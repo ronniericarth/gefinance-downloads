@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>GeFinance – Suporte ao banco</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+</head>
+<body class="suporte">
+
+<header class="topo">
+  <div>
+    <h1 class="marca"><img src="logo.png" width="36" height="36" alt=""><span>Suporte ao banco</span></h1>
+  </div>
+  <div class="filtros">
+    <span id="relogio" class="relogio" hidden></span>
+    <a class="botao-link" href="/">Voltar ao sistema</a>
+    <button id="btnSair" type="button" class="secundario" hidden>Encerrar sessão</button>
+  </div>
+</header>
+
+<!-- ===== bloqueada ===== -->
+<main id="telaSenha" class="centro" hidden>
+  <section class="card" style="max-width:560px">
+    <h3 class="titulo-secao">Acesso do fornecedor</h3>
+    <p class="dica">Esta tela permite consultar e alterar diretamente o banco de dados. Ela só abre no próprio
+      computador onde o GeFinance está instalado e exige a senha do dia desta instalação.</p>
+
+    <div class="campo">
+      <label for="codigo">Código desta instalação</label>
+      <div class="linha-pasta">
+        <input id="codigo" type="text" readonly spellcheck="false">
+        <button type="button" id="btnCopiarCodigo" class="secundario">Copiar</button>
+      </div>
+    </div>
+    <p class="dica">No Gerador de Licenças, aba <b>Suporte</b>, informe esse código e copie a senha gerada.
+      Ela vale apenas para <span id="diaHoje"></span>.</p>
+
+    <form id="formSenha" novalidate>
+      <div class="campo">
+        <label for="senha">Senha de suporte</label>
+        <textarea id="senha" rows="3" spellcheck="false" autocomplete="off" placeholder="GFS1...."></textarea>
+      </div>
+      <div id="erroSenha" class="aviso" role="alert" hidden></div>
+      <div class="acoes"><button type="submit" id="btnEntrar">Abrir sessão</button></div>
+    </form>
+  </section>
+</main>
+
+<!-- ===== fora do computador do sistema ===== -->
+<main id="telaRemota" class="centro" hidden>
+  <section class="card" style="max-width:560px">
+    <h3 class="titulo-secao">Disponível só no computador do sistema</h3>
+    <p>A tela de suporte não abre pela rede, nem para o administrador. Para usá-la, é preciso estar no computador
+      onde o GeFinance está instalado, pessoalmente ou por um acesso remoto que o cliente liberou.</p>
+    <p class="dica">Isso impede que alguém chegue ao banco de dados de fora da máquina.</p>
+  </section>
+</main>
+
+<!-- ===== sessão aberta ===== -->
+<main id="telaConsole" class="console" hidden>
+  <aside class="arvore-painel">
+    <div class="arvore-topo">
+      <input id="filtroTabela" type="search" placeholder="Filtrar tabela..." aria-label="Filtrar tabela">
+    </div>
+    <ul id="arvore" class="arvore" aria-label="Tabelas do banco"></ul>
+  </aside>
+
+  <section class="console-corpo">
+    <div class="editor-barra">
+      <button type="button" id="btnExecutar">Executar <kbd>Ctrl+Enter</kbd></button>
+      <label class="gravar" id="rotuloGravar">
+        <input type="checkbox" id="chkGravar">
+        <span>Gravar alterações</span>
+      </label>
+      <span class="dica" id="dicaGravar">Sem marcar, tudo é desfeito no fim: dá para testar um UPDATE e ver quantas linhas mudariam.</span>
+      <button type="button" id="btnHistorico" class="secundario">Histórico</button>
+    </div>
+    <textarea id="sql" class="editor" spellcheck="false" autocomplete="off" aria-label="Comando SQL"
+              placeholder="select * from lancamentos order by vencimento desc limit 100;"></textarea>
+
+    <div id="erroSql" class="aviso" role="alert" hidden></div>
+    <div id="resumo" class="resumo" hidden></div>
+    <div class="tabela-wrap grande">
+      <table id="grade"><thead></thead><tbody></tbody></table>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlgHistorico" class="dlg-historico">
+  <h3>O que o suporte já executou</h3>
+  <p class="dica">Fica guardado na tabela <code>suporte_log</code>, dentro do banco do cliente.</p>
+  <div class="tabela-wrap grande">
+    <table><thead><tr><th>Quando</th><th>Comando</th><th>Gravou</th><th class="dir">Linhas</th></tr></thead>
+      <tbody id="corpoHistorico"></tbody></table>
+  </div>
+  <div class="acoes"><button type="button" id="btnFecharHist" class="secundario">Fechar</button></div>
+</dialog>
+
+<script src="dialogo.js"></script>
+<script src="icones-botoes.js"></script>
+<script src="suporte.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="gf-modulo" content="dashboard">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Dashboard</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="lib/chart.umd.min.js"></script>
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+</head>
+<body>
+<script src="guarda.js"></script>
+<script src="menu.js"></script>
+
+<header class="topo">
+  <div>
+    <h1 class="marca"><a href="/" aria-label="GeFinance – início"><img src="logo.png" width="36" height="36" alt=""></a><span>Dashboard Financeiro</span></h1>
+    <p>Comparativo de receitas e despesas por período</p>
+    <nav class="nav">
+      <a href="/" class="ativo">Dashboard</a>
+      <a href="/lancamentos.html?tipo=despesas">Despesas</a>
+      <a href="/lancamentos.html?tipo=receitas">Receitas</a>
+      <a href="/transferencias.html">Transferências</a>
+      <a href="/fluxo.html">Fluxo de caixa</a>
+      <a href="/importacao.html">Importar extrato</a>
+      <a href="/relatorios.html">Relatórios</a>
+      <a href="/cadastros.html">Cadastros</a>
+    </nav>
+  </div>
+  <div class="filtros">
+    <select id="selConta" aria-label="Conta"></select>
+    <select id="selMes" aria-label="Mês"></select>
+    <select id="selAno" aria-label="Ano"></select>
+    <button id="btnAtualizar" type="button">Atualizar</button>
+    <a id="nomeUsuario" class="usuario" href="/conta.html" title="Minha conta"></a>
+    <button id="btnSair" type="button" class="secundario">Sair</button>
+  </div>
+</header>
+
+<main>
+  <div id="aviso" class="aviso" hidden></div>
+
+  <!-- 1ª linha de cards -->
+  <section class="cards">
+    <article class="card receita" data-icone="receitas">
+      <h3>Receitas</h3>
+      <strong id="vReceitas">–</strong>
+      <small id="varReceitas" class="var"></small>
+    </article>
+    <article class="card despesa" data-icone="despesas">
+      <h3>Despesas</h3>
+      <strong id="vDespesas">–</strong>
+      <small id="varDespesas" class="var"></small>
+    </article>
+    <article class="card alerta acento-despesa" data-icone="relogio">
+      <h3>Despesas em aberto</h3>
+      <strong id="vAbertoDesp">–</strong>
+      <small id="infoAbertoDesp" class="var"></small>
+    </article>
+    <article class="card saldo" data-icone="balanca">
+      <h3>Saldo do período</h3>
+      <strong id="vSaldo">–</strong>
+      <small id="varSaldo" class="var"></small>
+    </article>
+    <article class="card alerta" data-icone="pizza">
+      <h3>Comprometimento</h3>
+      <strong id="vPerc">–</strong>
+      <div class="barra"><div id="barraPerc"></div></div>
+    </article>
+  </section>
+
+  <!-- 2ª linha de cards -->
+  <section class="cards">
+    <article class="card receita" data-icone="relogio">
+      <h3>Receitas em aberto</h3>
+      <strong id="vAbertoRec">–</strong>
+      <small id="infoAbertoRec" class="var"></small>
+    </article>
+    <article class="card despesa" data-icone="cartao" data-perm="despesas">
+      <h3><a class="link-card" href="/relatorios.html?r=despesas-cartao" title="Ver o relatório de despesas com cartão">Despesas com cartão</a></h3>
+      <strong id="vCartao">–</strong>
+      <small id="infoCartao" class="var"></small>
+    </article>
+    <article class="card saldo" data-icone="carteira">
+      <div class="card-topo"><h3 title="Saldo atual das contas">Saldo atual</h3><button type="button" class="olho secundario" aria-pressed="false" aria-label="Ocultar saldos" title="Ocultar/exibir saldos"></button></div>
+      <strong id="vSaldoContas">–</strong>
+      <small id="infoSaldoContas" class="var"></small>
+    </article>
+    <article class="card tabela span2 acento-saldo" data-icone="banco">
+      <div class="card-topo"><h3>Saldo por conta</h3><button type="button" class="olho secundario" aria-pressed="false" aria-label="Ocultar saldos" title="Ocultar/exibir saldos"></button></div>
+      <div class="tabela-wrap pequena">
+        <table>
+          <thead><tr><th>Conta</th><th class="dir">Saldo atual</th></tr></thead>
+          <tbody id="tbContas"></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- Próximos vencimentos -->
+  <section class="card tabela vencimentos" data-perm="despesas|receitas">
+    <div class="card-topo">
+      <h3>Próximos vencimentos <small class="dica">(em aberto: vencidos e próximos 7 dias)</small></h3>
+      <a class="dica" href="/relatorios.html?r=vencimentos-faixa">Ver tudo por faixa de vencimento</a>
+    </div>
+    <div id="resumoVenc" class="resumo-venc"></div>
+    <div class="tabela-wrap">
+      <table>
+        <thead>
+          <tr><th>Vencimento</th><th>Situação</th><th>Tipo</th><th>Descrição</th><th>Conta</th><th class="dir">Valor</th></tr>
+        </thead>
+        <tbody id="tbVenc"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Gráficos e lista -->
+  <section class="graficos">
+    <article class="card">
+      <h3>Receitas x Despesas</h3>
+      <div id="resumoBarras" class="resumo-grafico"></div>
+      <div class="chart-wrap"><canvas id="chBarras"></canvas></div>
+    </article>
+    <article class="card">
+      <h3>Despesas por categoria</h3>
+      <div class="rosca">
+        <div class="chart-wrap rosca-grafico">
+          <canvas id="chCategorias"></canvas>
+          <div id="centroRosca" class="rosca-centro" hidden><span>Total</span><b id="vTotalCat"></b></div>
+          <p id="vazioCat" class="vazio" hidden>Sem despesas no período</p>
+        </div>
+        <ul id="legendaCat" class="rosca-legenda"></ul>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Evolução mensal do ano</h3>
+      <div class="chart-wrap"><canvas id="chEvolucao"></canvas></div>
+    </article>
+    <article class="card">
+      <h3>Maiores lançamentos do período</h3>
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr><th>Data</th><th>Descrição</th><th>Tipo</th><th class="dir">Valor</th></tr>
+          </thead>
+          <tbody id="tbLancamentos"></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

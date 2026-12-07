@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Primeiro acesso</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+</head>
+<body class="pagina-login">
+<script src="guarda.js"></script>
+
+<main class="login-card">
+  <img class="logo-login" src="logo.png" width="64" height="64" alt="">
+  <h1>Primeiro acesso</h1>
+  <p id="explicacao">Crie o administrador do sistema. Enviaremos uma senha temporária para o seu e-mail.</p>
+
+  <form id="form" novalidate>
+    <label for="nome">Seu nome</label>
+    <input id="nome" type="text" maxlength="100" autocomplete="name" required autofocus>
+
+    <label for="usuario">Usuário (login)</label>
+    <input id="usuario" type="text" maxlength="50" autocomplete="username" required>
+
+    <label for="email" id="rotuloEmail">E-mail</label>
+    <input id="email" type="email" maxlength="120" autocomplete="email" required>
+
+    <div id="camposSenha" hidden>
+      <label for="senha">Senha (mínimo de 8 caracteres)</label>
+      <input id="senha" type="password" maxlength="100" autocomplete="new-password">
+      <label for="senha2">Repita a senha</label>
+      <input id="senha2" type="password" maxlength="100" autocomplete="new-password">
+    </div>
+
+    <div id="erro" class="aviso" role="alert" hidden></div>
+    <div id="ok" class="aviso ok" role="status" hidden></div>
+
+    <button id="btnCriar" type="submit">Criar administrador e enviar senha</button>
+  </form>
+
+  <div class="links"><a href="/login.html">Já tenho acesso</a></div>
+</main>
+
+<script src="primeiro-acesso.js"></script>
+</body>
+</html>

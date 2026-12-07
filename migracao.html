@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="gf-modulo" content="admin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Meus dados</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+</head>
+<body>
+<script src="guarda.js"></script>
+<script src="menu.js"></script>
+
+<header class="topo">
+  <div>
+    <h1 class="marca"><a href="/" aria-label="GeFinance – início"><img src="logo.png" width="36" height="36" alt=""></a><span>Meus dados</span></h1>
+  </div>
+  <div class="filtros">
+    <a id="nomeUsuario" class="usuario" href="/conta.html" title="Minha conta"></a>
+    <button id="btnSair" type="button" class="secundario">Sair</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" style="max-width:760px">
+    <h3 class="titulo-secao">Levar meus dados para outro GeFinance</h3>
+    <p class="dica">Gera um arquivo com tudo que está aqui: contas, lançamentos, cadastros, orçamentos, usuários e
+      permissões. É esse arquivo que você envia no outro GeFinance — por exemplo, ao passar do sistema instalado
+      no computador para a sua conta na internet.</p>
+    <div id="resumo" class="painel-licenca">Carregando…</div>
+    <div id="erroExportar" class="aviso" role="alert" hidden></div>
+    <div class="acoes">
+      <button type="button" id="btnExportar">Gerar e baixar o arquivo</button>
+    </div>
+  </section>
+
+  <section class="card" style="max-width:760px">
+    <h3 class="titulo-secao">Trazer meus dados de outro GeFinance</h3>
+    <p class="dica">Envie aqui o arquivo gerado no outro GeFinance. Tudo vem junto, inclusive os usuários — depois
+      da importação você entra com <b>o mesmo usuário e a mesma senha de antes</b>.</p>
+    <div id="avisoImportar" class="aviso" role="status" hidden></div>
+    <div id="erroImportar" class="aviso" role="alert" hidden></div>
+    <div id="okImportar" class="aviso ok" role="status" hidden></div>
+    <div id="areaImportar" hidden>
+      <div class="campo"><label for="arquivo">Arquivo de migração (.gefmig)</label>
+        <input id="arquivo" type="file" accept=".gefmig,application/octet-stream"></div>
+      <div class="acoes">
+        <button type="button" id="btnImportar" disabled>Importar</button>
+      </div>
+      <p class="dica">A importação acontece de uma vez só: se qualquer coisa der errado no meio, nada é gravado.</p>
+    </div>
+  </section>
+</main>
+
+<script src="dialogo.js"></script>
+<script src="migracao.js"></script>
+</body>
+</html>

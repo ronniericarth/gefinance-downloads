@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Nova senha</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
+</head>
+<body class="pagina-login">
+<script src="guarda.js"></script>
+
+<main class="login-card">
+  <img class="logo-login" src="logo.png" width="64" height="64" alt="">
+  <h1>Crie a sua senha</h1>
+  <p>Você entrou com uma senha temporária. Defina uma nova senha para continuar.</p>
+
+  <form id="form" novalidate>
+    <label for="atual">Senha temporária</label>
+    <input id="atual" type="password" autocomplete="current-password" required autofocus>
+
+    <label for="nova">Nova senha (mínimo de 8 caracteres)</label>
+    <input id="nova" type="password" autocomplete="new-password" required>
+
+    <label for="conf">Confirmar nova senha</label>
+    <input id="conf" type="password" autocomplete="new-password" required>
+
+    <div id="erro" class="aviso" role="alert" hidden></div>
+
+    <button id="btnSalvar" type="submit">Salvar e entrar</button>
+  </form>
+
+  <div class="links"><a href="#" id="sair">Sair</a></div>
+</main>
+
+<script src="trocar-senha.js"></script>
+</body>
+</html>

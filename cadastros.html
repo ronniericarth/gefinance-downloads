@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="tema.js"></script>
   <script src="efeitos.js"></script>
+  <script src="icones-botoes.js"></script>
 </head>
 <body>
 <script src="guarda.js"></script>
@@ -101,6 +102,37 @@
     <div class="acoes">
       <button type="button" id="btnFecharSenha" class="secundario">Fechar</button>
       <button type="submit" id="btnSalvarSenha">Alterar senha</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgLembrete">
+  <form id="formLembrete" novalidate>
+    <h3>Lembrete por e-mail</h3>
+    <p class="dica">Todo dia às <b id="lbHora">7h</b>, um e-mail com as despesas e receitas em aberto que estão vencidas ou vencem no prazo escolhido. Dia sem nada a avisar não gera e-mail.</p>
+    <label class="linha-check"><input id="lbAtivo" type="checkbox"> Receber o lembrete diário</label>
+    <div id="camposLembrete">
+      <div class="campo"><label for="lbEmail">Enviar para</label>
+        <input id="lbEmail" type="email" autocomplete="email" maxlength="200" placeholder="seu@email.com"></div>
+      <div class="campo"><label for="lbDias">Avisar o que vence</label>
+        <select id="lbDias">
+          <option value="0">só o vencido e o que vence hoje</option>
+          <option value="1">até amanhã</option>
+          <option value="2">nos próximos 2 dias</option>
+          <option value="3">nos próximos 3 dias</option>
+          <option value="5">nos próximos 5 dias</option>
+          <option value="7">nos próximos 7 dias</option>
+          <option value="10">nos próximos 10 dias</option>
+          <option value="15">nos próximos 15 dias</option>
+        </select></div>
+    </div>
+    <div id="semEnvio" class="aviso" role="status" hidden></div>
+    <div id="erroLembrete" class="aviso" role="alert" hidden></div>
+    <div id="okLembrete" class="aviso ok" role="status" hidden></div>
+    <div class="acoes">
+      <button type="button" id="btnTesteLembrete" class="secundario" title="Manda agora um e-mail com a lista de hoje">Enviar teste</button>
+      <button type="button" id="btnFecharLembrete" class="secundario">Fechar</button>
+      <button type="submit" id="btnSalvarLembrete">Salvar</button>
     </div>
   </form>
 </dialog>
