@@ -136,14 +136,14 @@ function preencher(select, itens, vazio) {
   const atual = select.value;
   select.replaceChildren();
   if (vazio) select.add(new Option(vazio, ''));
-  itens.forEach(([v, t]) => select.add(new Option(t, v)));
-  // cadastro rápido direto no grid (só para quem pode incluir cadastros)
+  // cadastro rápido direto no grid (só para quem pode incluir cadastros): logo no topo, à vista mesmo com listas longas
   const especie = select.dataset.especie;
   if (especie && podeCadastrar) {
     const op = new Option(especie === 'cat' ? '＋ Nova categoria…' : '＋ Nova subcategoria…', NOVO);
     op.className = 'op-novo';
     select.add(op);
   }
+  itens.forEach(([v, t]) => select.add(new Option(t, v)));
   if (atual && atual !== NOVO && [...select.options].some(o => o.value === atual)) select.value = atual;
 }
 
