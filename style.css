@@ -2187,3 +2187,11 @@ select option.op-novo { font-weight: 700; color: var(--saldo-texto); }
 dialog#dlgNovoCad {
   --dlg-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z'/%3E%3Ccircle cx='7.5' cy='7.5' r='.5' fill='black'/%3E%3C/svg%3E");
 }
+
+/* Importação: "Quitar…" e o botão Importar na mesma linha */
+.rodape-importar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.rodape-importar .linha-check { margin: 0; flex: 1 1 320px; }
+.btn-importar { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.btn-importar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#erroImportar:not([hidden]) { margin-bottom: 12px; }
+@media (max-width: 640px) { .btn-importar { width: 100%; justify-content: center; } }

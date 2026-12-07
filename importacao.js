@@ -81,7 +81,7 @@ function aplicarTextos() {
   const t = txt();
   $('dicaArquivo').textContent = t.dica;
   $('rotuloQuitar').textContent = t.quitar;
-  $('btnImportar').textContent = `Importar ${t.plural} marcadas`;
+  $('textoImportar').textContent = `Importar ${t.plural} marcadas`;
 }
 
 async function analisar() {

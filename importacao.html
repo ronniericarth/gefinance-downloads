@@ -131,13 +131,16 @@
 
     <!-- 4. confirmar -->
     <section class="card" style="margin-top:16px">
-      <label class="linha-check">
-        <input type="checkbox" id="chkQuitar" checked>
-        <span id="rotuloQuitar">Quitar as despesas importadas (já lança a saída no fluxo de caixa, na data do extrato)</span>
-      </label>
       <div id="erroImportar" class="aviso" role="alert" hidden></div>
-      <div class="acoes">
-        <button id="btnImportar" type="button">Importar marcadas</button>
+      <div class="rodape-importar">
+        <label class="linha-check">
+          <input type="checkbox" id="chkQuitar" checked>
+          <span id="rotuloQuitar">Quitar as despesas importadas (já lança a saída no fluxo de caixa, na data do extrato)</span>
+        </label>
+        <button id="btnImportar" type="button" class="btn-importar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span id="textoImportar">Importar marcadas</span>
+        </button>
       </div>
     </section>
   </div>
