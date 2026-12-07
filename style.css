@@ -1047,6 +1047,7 @@ input.campo-moeda { text-align: right; font-variant-numeric: tabular-nums; }
 .cor-verde    { --cor-cad: #22c55e; }
 .cor-teal     { --cor-cad: #14b8a6; }
 .cor-roxo     { --cor-cad: #8b5cf6; }
+.cor-ambar    { --cor-cad: #f59e0b; }
 
 /* botão Novo com "+" */
 .btn-novo { display: inline-flex; align-items: center; gap: 6px; padding-left: 12px; }
@@ -1501,6 +1502,14 @@ dialog#dlgSenha {
   --dlg-cor: #f97316;
   --dlg-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7.5' cy='15.5' r='5.5'/%3E%3Cpath d='m21 2-9.6 9.6'/%3E%3Cpath d='m15.5 7.5 3 3L22 7l-3-3'/%3E%3C/svg%3E");
 }
+dialog#dlgLembrete {
+  --dlg-cor: #f59e0b;
+  --dlg-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/%3E%3Cpath d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/%3E%3C/svg%3E");
+}
+#dlgLembrete .linha-check { display: flex; align-items: center; gap: 8px; margin-block: 4px 12px; font-weight: 600; cursor: pointer; }
+#dlgLembrete .linha-check input { width: 17px; height: 17px; accent-color: var(--saldo-forte); }
+#camposLembrete.desligado { opacity: .55; }
+dialog#dlgLembrete > form > .acoes::before { content: ""; }   /* sem campo obrigatório aqui */
 dialog#dlgTrocar {
   --dlg-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 3l4 4-4 4'/%3E%3Cpath d='M3 7h18'/%3E%3Cpath d='M7 21l-4-4 4-4'/%3E%3Cpath d='M21 17H3'/%3E%3C/svg%3E");
 }
@@ -2172,3 +2181,9 @@ td.perc-fora { color: var(--texto-suave); }
 .sino-lista .valor { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
 .sino-painel .dica { margin: 8px 0 0; }
 @media (max-width: 640px) { .sino-painel { position: fixed; top: 64px; right: 4vw; left: 4vw; width: auto; } }
+
+/* Importação: opção "＋ Nova categoria…" nas listas do grid */
+select option.op-novo { font-weight: 700; color: var(--saldo-texto); }
+dialog#dlgNovoCad {
+  --dlg-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z'/%3E%3Ccircle cx='7.5' cy='7.5' r='.5' fill='black'/%3E%3C/svg%3E");
+}

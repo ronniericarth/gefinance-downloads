@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="gf-modulo" content="importacao.incluir">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeFinance – Importar extrato</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js"></script>
+  <script src="efeitos.js"></script>
+</head>
+<body>
+<script src="guarda.js"></script>
+<script src="menu.js"></script>
+
+<header class="topo">
+  <div>
+    <h1 class="marca"><a href="/" aria-label="GeFinance – início"><img src="logo.png" width="36" height="36" alt=""></a><span>Importar extrato ou fatura</span></h1>
+    <nav class="nav">
+      <a href="/">Dashboard</a>
+      <a href="/lancamentos.html?tipo=despesas">Despesas</a>
+      <a href="/lancamentos.html?tipo=receitas">Receitas</a>
+      <a href="/transferencias.html">Transferências</a>
+      <a href="/fluxo.html">Fluxo de caixa</a>
+      <a href="/importacao.html" class="ativo">Importar extrato</a>
+      <a href="/relatorios.html">Relatórios</a>
+      <a href="/cadastros.html">Cadastros</a>
+    </nav>
+  </div>
+  <div class="filtros">
+    <a id="nomeUsuario" class="usuario" href="/conta.html" title="Minha conta"></a>
+    <button id="btnSair" type="button" class="secundario">Sair</button>
+  </div>
+</header>
+
+<main>
+  <div id="avisoPagina" class="aviso" hidden></div>
+  <div id="okPagina" class="aviso ok" role="status" hidden></div>
+
+  <!-- 1. arquivo -->
+  <section class="card">
+    <h3 class="titulo-secao">1. Escolha o que importar e o arquivo do banco</h3>
+    <div class="seletor-tipo" role="radiogroup" aria-label="O que importar">
+      <label class="opcao-tipo despesa">
+        <input type="radio" name="tipoImp" value="despesas" checked>
+        <span><b>Despesas</b><small>débitos / saídas</small></span>
+      </label>
+      <label class="opcao-tipo receita">
+        <input type="radio" name="tipoImp" value="receitas">
+        <span><b>Receitas</b><small>créditos / entradas</small></span>
+      </label>
+    </div>
+    <div class="linha-arquivo">
+      <input type="file" id="arquivo" accept=".ofx,.OFX,.csv,.CSV,.txt,.TXT,.pdf,.PDF">
+      <small class="var" id="dicaArquivo">Só os débitos (saídas) do extrato viram despesas. Os créditos ficam de fora.</small>
+    </div>
+    <p class="dica" style="margin:8px 0 0">Aceita o extrato da conta ou a fatura do cartão em <b>OFX</b>, <b>CSV</b> ou <b>PDF</b>
+      (o PDF gerado pelo banco; PDF escaneado ou foto não). Lançamentos já importados antes são reconhecidos.</p>
+  </section>
+
+  <div id="areaImportacao" hidden>
+    <!-- 2. resumo e conta -->
+    <section class="card" style="margin-top:16px">
+      <h3 class="titulo-secao">2. Confira o extrato e escolha a conta</h3>
+      <div class="grade-form">
+        <div class="campo">
+          <label>Extrato</label>
+          <div id="infoExtrato" class="texto-info"></div>
+        </div>
+        <div class="campo" id="blocoFatura" hidden>
+          <label class="linha-check" style="margin:0">
+            <input type="checkbox" id="chkFatura">
+            <span>Fatura de cartão de crédito <small class="var">(valor positivo = compra)</small></span>
+          </label>
+          <div id="opcoesDataFatura" hidden style="margin-top:6px">
+            <small class="var">Data das despesas:</small>
+            <label class="linha-check" style="margin:2px 0"><input type="radio" name="dataFatura" value="compra" checked> <span>a data de cada compra</span></label>
+            <label class="linha-check" style="margin:2px 0"><input type="radio" name="dataFatura" value="vencimento"> <span>o vencimento da fatura:</span>
+              <input type="date" id="dataVencimento" style="width:auto;height:32px;margin-left:4px"></label>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="selConta">Conta de destino *</label>
+          <select id="selConta"></select>
+          <small id="infoSaldos" class="var"></small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. classificação -->
+    <section class="card" style="margin-top:16px">
+      <h3 class="titulo-secao">3. Classifique e marque o que será importado</h3>
+
+      <div class="barra-aplicar barra-periodo">
+        <span>Mostrar de</span>
+        <input type="date" id="filtroDe" aria-label="Mostrar lançamentos a partir de">
+        <span>até</span>
+        <input type="date" id="filtroAte" aria-label="Mostrar lançamentos até">
+        <button id="btnLimparFiltro" type="button" class="secundario mini" hidden>Mostrar todos</button>
+        <span class="espaco"></span>
+        <span id="infoFiltro" class="texto-info"></span>
+      </div>
+
+      <div class="barra-aplicar">
+        <span>Aplicar às marcadas:</span>
+        <select id="bulkCat" data-especie="cat" aria-label="Categoria a aplicar"></select>
+        <select id="bulkSub" data-especie="sub" aria-label="Subcategoria a aplicar"></select>
+        <button id="btnAplicar" type="button" class="secundario mini">Aplicar</button>
+        <span class="espaco"></span>
+        <span id="resumoMarcadas" class="texto-info"></span>
+      </div>
+
+      <div class="tabela-wrap grande">
+        <table>
+          <thead>
+            <tr>
+              <th class="chk"><input type="checkbox" id="chkTodos" aria-label="Marcar todas"></th>
+              <th>Data</th>
+              <th>Histórico</th>
+              <th class="dir">Valor</th>
+              <th>Categoria</th>
+              <th>Subcategoria</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. confirmar -->
+    <section class="card" style="margin-top:16px">
+      <label class="linha-check">
+        <input type="checkbox" id="chkQuitar" checked>
+        <span id="rotuloQuitar">Quitar as despesas importadas (já lança a saída no fluxo de caixa, na data do extrato)</span>
+      </label>
+      <div id="erroImportar" class="aviso" role="alert" hidden></div>
+      <div class="acoes">
+        <button id="btnImportar" type="button">Importar marcadas</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- cadastro rápido de categoria/subcategoria a partir do grid -->
+<dialog id="dlgNovoCad">
+  <form id="formNovoCad" novalidate>
+    <h3 id="tituloNovoCad">Nova categoria</h3>
+    <div class="campo"><label for="nomeNovoCad" id="rotuloNovoCad">Nome</label>
+      <input id="nomeNovoCad" type="text" maxlength="100" autocomplete="off" required></div>
+    <p class="dica">Fica cadastrada para todo o sistema, como se fosse feita em Cadastros.</p>
+    <div id="erroNovoCad" class="aviso" role="alert" hidden></div>
+    <div class="acoes">
+      <button type="button" id="btnCancelarNovoCad" class="secundario">Cancelar</button>
+      <button type="submit" id="btnSalvarNovoCad">Cadastrar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="dialogo.js"></script>
+<script src="importacao.js"></script>
+</body>
+</html>

@@ -104,6 +104,8 @@
       <p>Em <b>Replicar</b> (na linha do lançamento), informe quantas parcelas adicionais criar: o GeFinance repete o lançamento nos meses seguintes, com o mesmo dia de vencimento. Serve para compras parceladas e para contas que se repetem (aluguel, internet…).</p>
       <h3>Procurar</h3>
       <p>Use os filtros do topo: período de vencimento, conta, categoria, subcategoria e situação (pendentes, quitadas, vencidas ou todas). Os cards mostram o total, a quantidade e quantas estão vencidas no filtro.</p>
+      <h3>Exportar</h3>
+      <p>O botão <b>Exportar</b>, ao lado de Limpar, baixa a lista do jeito que está filtrada (situação, período, conta, categoria…) em um arquivo que abre direto no Excel, com o total no fim.</p>
     </section>
 
     <section class="card ajuda-secao" id="transferencias">
@@ -123,7 +125,7 @@
       <ol>
         <li><b>Escolha o que importar</b> (despesas ou receitas) e o arquivo.</li>
         <li><b>Confira o extrato</b> e escolha a <b>conta de destino</b> (o GeFinance sugere a conta pelo número, quando o arquivo informa).</li>
-        <li><b>Classifique</b>: escolha a categoria e a subcategoria de cada linha (ou marque várias e use <b>Aplicar</b> para todas de uma vez), desmarque o que não quer trazer e clique em <b>Importar marcadas</b>.</li>
+        <li><b>Classifique</b>: escolha a categoria e a subcategoria de cada linha (ou marque várias e use <b>Aplicar</b> para todas de uma vez), desmarque o que não quer trazer e clique em <b>Importar marcadas</b>. Faltou uma categoria ou subcategoria? Escolha <b>＋ Nova categoria…</b> (ou <b>＋ Nova subcategoria…</b>) no fim da lista: ela é cadastrada na hora e já fica selecionada, sem sair da importação.</li>
       </ol>
       <p>Lançamentos que já foram importados antes aparecem como <b>Já importado</b> e ficam desmarcados: pode importar o mesmo arquivo (ou um período que se sobrepõe) sem duplicar.</p>
       <p class="ajuda-dica"><b>Atenção:</b> importe cada período sempre no mesmo formato (só OFX, ou só PDF). Um lançamento que entrou pelo OFX não é reconhecido se vier depois pelo PDF.</p>
@@ -171,7 +173,7 @@
         <li><b>Receitas</b>: relação de receitas; por categoria; por conta bancária; por mês.</li>
         <li><b>Comparativos</b>: comparativo mensal do que está em aberto; contas a pagar e a receber por mês; receitas x despesas realizadas.</li>
         <li><b>Gerencial</b>: DRE gerencial (resultado por categoria); projeção de fluxo de caixa; contas a pagar e a receber por faixa de vencimento; orçado x realizado.</li>
-        <li><b>Investimentos</b>: investimentos financeiros. Considera como rendimento as receitas de categorias que tenham <b>"Aplicação"</b> ou <b>"Aplicações"</b> no nome (como "Aplicação CDB") <b>e</b> subcategoria com <b>"Rendimento"</b> ou <b>"Rendimentos"</b> no nome, lançadas no período. Aportes (lançados em outra subcategoria, como "Aporte") ficam de fora e mostra, para cada conta com saldo (mesmo sem rendimento no período), o saldo da conta no fim do dia da data inicial, os rendimentos e o <b>percentual que renderam</b> sobre esse saldo inicial.</li>
+        <li><b>Investimentos</b>: investimentos financeiros. Considera como rendimento as receitas de categorias que tenham <b>"Aplicação"</b> ou <b>"Aplicações"</b> no nome (como "Aplicação CDB") <b>e</b> subcategoria com <b>"Rendimento"</b> ou <b>"Rendimentos"</b> no nome, lançadas no período. Aportes (lançados em outra subcategoria, como "Aporte") ficam de fora e mostra, para cada conta com saldo (mesmo sem rendimento no período), o saldo da conta no fim do dia da data inicial, os rendimentos e o <b>percentual que renderam</b> sobre esse saldo inicial. Mostra também as <b>saídas</b> da conta no período (pagamentos e outras retiradas registradas no fluxo de caixa, sem as transferências entre contas) e o <b>saldo final</b> = saldo inicial + rendimentos − saídas.</li>
         <li><b>Contas</b>: demonstrativo de transferências; fluxo de caixa e extrato por conta.</li>
       </ul>
     </section>
@@ -179,6 +181,7 @@
     <section class="card ajuda-secao" id="cadastros">
       <h2>Cadastros</h2>
       <p>No menu <b>Cadastros</b>, escolha à esquerda o que quer cadastrar e use <b>Novo</b>, <b>Editar</b> e <b>Excluir</b>.</p>
+      <p><b>Lembrete por e-mail</b> (grupo Acesso): ligue para receber todo dia às 7h um e-mail com as despesas e receitas em aberto que estão vencidas ou vencem no prazo escolhido (de hoje até 15 dias). Cada usuário liga o seu e escolhe o endereço; dia sem nada a avisar não gera e-mail. Use <b>Enviar teste</b> para conferir se chega.</p>
       <p>Use o campo <b>Pesquisar</b>, no topo da lista, para achar um cadastro por qualquer informação que aparece nela (nome, número, agência…). Em <b>Contas</b>, marque <b>Somente ativas</b> para esconder as contas desativadas. A coluna <b>% do total disponível</b> mostra quanto o saldo de cada conta representa no total das contas ativas.</p>
       <ul>
         <li><b>Contas</b>: nome, número, agência e saldo inicial (com a data desse saldo). Se a agência ainda não existir, clique no <b>+</b> ao lado do campo Agência para cadastrá-la sem sair do formulário. Uma conta que não é mais usada pode ser desativada (em vez de excluída), para não aparecer nas listas.</li>
