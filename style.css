@@ -2204,3 +2204,108 @@ button.com-icone-auto, a.botao-link.com-icone-auto { display: inline-flex; align
 }
 button.mini.com-icone-auto { gap: 5px; }
 @media print { svg.icone-auto { display: none; } }
+
+/* ---------- Dashboard: ajustes finos (dez/2026) ---------- */
+/* valores logo abaixo do título, como nos demais cards */
+.cards .card > strong { margin: 4px 0 4px; }
+.cards .card.com-icone > h3 { hyphens: manual; overflow-wrap: normal; word-break: normal; letter-spacing: .03em; }
+.cards .card .var + .var { margin-top: 2px; }
+.cards .card .barra { margin: 10px 0 6px; }
+.var.previsto { color: var(--texto-suave); }
+
+/* pílulas: situação curta em destaque suave */
+.pilula {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-size: .74rem; font-weight: 600; line-height: 1.5; letter-spacing: 0; text-transform: none;
+  white-space: nowrap; vertical-align: middle;
+  background: color-mix(in srgb, var(--texto-suave) 16%, transparent); color: var(--texto-suave);
+}
+.pilula.bom        { background: rgba(34, 197, 94, .15); color: var(--receita); }
+.pilula.ruim       { background: rgba(239, 68, 68, .15); color: var(--despesa); }
+.pilula.ruim-suave { background: rgba(239, 68, 68, .12); color: var(--despesa); }
+.pilula.alerta     { background: rgba(245, 158, 11, .16); color: var(--alerta); }
+.pilula.neutra     { background: color-mix(in srgb, var(--saldo) 16%, transparent); color: var(--saldo-texto); }
+.cards .card small.pilula { align-self: flex-start; margin-top: 4px; font-size: .74rem; }
+.card h3 .pilula { margin-left: 6px; font-size: .68rem; padding: 1px 8px; }
+
+/* gráficos lado a lado, metade a metade (em telas estreitas continuam um embaixo do outro) */
+@media (min-width: 901px) { .graficos { grid-template-columns: 1fr 1fr; } }
+
+/* legenda das categorias: nome inteiro e "% · valor" embaixo, em duas colunas */
+.rosca { grid-template-columns: minmax(150px, 180px) 1fr; gap: 10px; }
+.rosca-legenda { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6px; row-gap: 2px; }
+.rosca-legenda li {
+  grid-template-columns: 10px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  grid-template-areas: "ponto nome" ". det";
+  row-gap: 2px; padding: 6px 8px; align-items: start;
+}
+.rosca-legenda i { margin-top: 4px; border-radius: 50%; }
+.rosca-legenda .leg-nome { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; font-weight: 600; font-size: .84rem; }
+.leg-det { grid-area: det; white-space: nowrap; font-size: .74rem; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+@media (max-width: 1250px) and (min-width: 901px), (max-width: 520px) {
+  .rosca-legenda { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* tabelas do dashboard */
+td.suave { color: var(--texto-suave); }
+td.receita.dir { color: var(--receita); font-weight: 600; }
+#tbLancamentos td.texto-longo { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tbLancamentos td.suave.texto-longo { max-width: 110px; }
+#tbLancamentos td, table:has(> #tbLancamentos) th { padding-left: 8px; padding-right: 8px; }
+#tbLancamentos td:first-child { padding-left: 10px; }
+#tbLancamentos td .pilula { font-size: .7rem; padding: 1px 8px; }
+#tbLancamentos td.dir { white-space: nowrap; }
+/* telas médias: títulos longos podem hifenizar, legenda em uma coluna, lista de lançamentos sem a categoria */
+@media (max-width: 1399px) {
+  .cards .card.com-icone > h3 { hyphens: auto; overflow-wrap: break-word; }
+  .rosca-legenda { grid-template-columns: 1fr; }
+  #tbLancamentos td:nth-child(3), table:has(> #tbLancamentos) th:nth-child(3) { display: none; }
+}
+
+/* ---------- Dashboard no estilo da referência: cards neutros ---------- */
+/* sem faixa colorida no topo nem fundo tingido; títulos em cinza; a cor fica só nos números e nos ícones */
+.cards.dash .card::before, .cards.dash .card::after { display: none; }
+.cards.dash .card h3, .cards.dash .card h3 a.link-card { color: var(--texto-suave); }
+.cards.dash .card > strong { color: var(--texto); }
+.cards.dash .card > strong.neg { color: var(--despesa); }
+.cards.dash .card .var { color: var(--texto-suave); }
+.var .num { font-weight: 600; }
+.var .num.bom  { color: var(--receita); }
+.var .num.ruim { color: var(--despesa); }
+.cards.dash .card { border: 1px solid var(--borda); }
+.cards.dash .card .card-topo { margin-bottom: 8px; }
+.cards.dash .card .card-topo .pilula { font-size: .68rem; padding: 1px 8px; }
+.cards.dash .card.tabela h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); font-weight: 600; }
+@media print { .cards.dash .card { border: none; } }
+
+/* ---------- Dashboard: topo (período, conta, olho, exportar, novo) ---------- */
+.seletor-topo { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.seletor-topo > svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#btnPeriodo small { color: var(--texto-suave); font-size: .82em; font-weight: 500; }
+.seletor-conta { position: relative; padding: 0; }
+.seletor-conta > svg { position: absolute; left: 11px; color: var(--texto-suave); pointer-events: none; }
+.seletor-conta select { padding-left: 34px; }
+.periodo-caixa, .novo-caixa { position: relative; display: inline-flex; }
+.painel-periodo, .menu-novo {
+  position: absolute; top: calc(100% + 8px); z-index: 60;
+  background: var(--superficie); border: 1px solid var(--borda); border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, .22);
+}
+.painel-periodo { left: 0; width: 264px; padding: 12px; }
+.periodo-ano { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.periodo-ano b { font-size: 1rem; }
+.periodo-ano button { width: 32px; height: 32px; padding: 0; }
+.periodo-meses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.periodo-meses button { padding: 7px 0; font-size: .86rem; }
+.periodo-meses button.ativo { background: var(--saldo-forte); border-color: var(--saldo-forte); color: #fff; font-weight: 700; }
+.periodo-hoje { width: 100%; margin-top: 10px; }
+.menu-novo { right: 0; min-width: 180px; padding: 6px; display: flex; flex-direction: column; }
+.menu-novo[hidden] { display: none; }
+.menu-novo a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; color: var(--texto); text-decoration: none; font-weight: 600; }
+.menu-novo a:hover, .menu-novo a:focus-visible { background: color-mix(in srgb, var(--saldo) 10%, transparent); outline: none; }
+.menu-novo .ponto { width: 10px; height: 10px; border-radius: 50%; }
+.menu-novo .ponto.receita { background: var(--receita); }
+.menu-novo .ponto.despesa { background: var(--despesa); }
+@media (max-width: 640px) { .painel-periodo { position: fixed; left: 4vw; right: 4vw; width: auto; top: 120px; } #btnPeriodo small { display: none; } }
+@media (max-width: 1399px) { #btnPeriodo small { display: none; } .seletor-conta select { max-width: 185px; } }

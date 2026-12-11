@@ -19,7 +19,7 @@
 <header class="topo">
   <div>
     <h1 class="marca"><a href="/" aria-label="GeFinance – início"><img src="logo.png" width="36" height="36" alt=""></a><span>Dashboard Financeiro</span></h1>
-    <p>Comparativo de receitas e despesas por período</p>
+    <p id="subtituloPeriodo">Comparativo de receitas e despesas por período</p>
     <nav class="nav">
       <a href="/" class="ativo">Dashboard</a>
       <a href="/lancamentos.html?tipo=despesas">Despesas</a>
@@ -32,10 +32,37 @@
     </nav>
   </div>
   <div class="filtros">
-    <select id="selConta" aria-label="Conta"></select>
-    <select id="selMes" aria-label="Mês"></select>
-    <select id="selAno" aria-label="Ano"></select>
-    <button id="btnAtualizar" type="button">Atualizar</button>
+    <!-- período: um botão que abre a escolha do mês (os selects ficam escondidos e guardam o valor) -->
+    <div class="periodo-caixa">
+      <button id="btnPeriodo" type="button" class="secundario seletor-topo" aria-haspopup="dialog" aria-expanded="false" aria-controls="painelPeriodo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        <span id="txtPeriodo">Período</span> <small id="txtIntervalo"></small>
+      </button>
+      <div id="painelPeriodo" class="painel-periodo" role="dialog" aria-label="Escolher o mês" hidden>
+        <div class="periodo-ano">
+          <button type="button" id="btnAnoAnt" class="secundario" aria-label="Ano anterior" data-sem-icone>‹</button>
+          <b id="txtAno"></b>
+          <button type="button" id="btnAnoProx" class="secundario" aria-label="Próximo ano" data-sem-icone>›</button>
+        </div>
+        <div id="gradeMeses" class="periodo-meses"></div>
+        <button type="button" id="btnMesAtual" class="secundario periodo-hoje" data-sem-icone>Mês atual</button>
+      </div>
+    </div>
+    <select id="selMes" aria-label="Mês" hidden></select>
+    <select id="selAno" aria-label="Ano" hidden></select>
+    <label class="seletor-topo seletor-conta" title="Conta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <select id="selConta" aria-label="Conta"></select>
+    </label>
+    <button id="btnOlhoTopo" type="button" class="olho secundario" aria-pressed="false" aria-label="Ocultar saldos" title="Ocultar/exibir saldos"></button>
+    <button id="btnExportarDash" type="button" class="secundario" title="Baixar os números do dashboard (abre no Excel)">Exportar</button>
+    <div class="novo-caixa">
+      <button id="btnNovoLanc" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menuNovo">Novo lançamento</button>
+      <div id="menuNovo" class="menu-novo" role="menu" hidden>
+        <a role="menuitem" href="/lancamentos.html?tipo=receitas&amp;novo=1" data-perm="receitas.incluir"><i class="ponto receita"></i>Receita</a>
+        <a role="menuitem" href="/lancamentos.html?tipo=despesas&amp;novo=1" data-perm="despesas.incluir"><i class="ponto despesa"></i>Despesa</a>
+      </div>
+    </div>
     <a id="nomeUsuario" class="usuario" href="/conta.html" title="Minha conta"></a>
     <button id="btnSair" type="button" class="secundario">Sair</button>
   </div>
@@ -44,54 +71,58 @@
 <main>
   <div id="aviso" class="aviso" hidden></div>
 
-  <!-- 1ª linha de cards -->
-  <section class="cards">
+  <!-- 1ª linha de cards: o mês escolhido -->
+  <section class="cards dash">
     <article class="card receita" data-icone="receitas">
       <h3>Receitas</h3>
       <strong id="vReceitas">–</strong>
       <small id="varReceitas" class="var"></small>
+      <small id="prevReceitas" class="var previsto" hidden></small>
     </article>
     <article class="card despesa" data-icone="despesas">
       <h3>Despesas</h3>
       <strong id="vDespesas">–</strong>
       <small id="varDespesas" class="var"></small>
+      <small id="obsDespesas" class="var" hidden></small>
     </article>
-    <article class="card alerta acento-despesa" data-icone="relogio">
-      <h3>Despesas em aberto</h3>
-      <strong id="vAbertoDesp">–</strong>
-      <small id="infoAbertoDesp" class="var"></small>
-    </article>
-    <article class="card saldo" data-icone="balanca">
-      <h3>Saldo do período</h3>
+    <article class="card saldo">
+      <div class="card-topo"><h3>Saldo do período</h3><span id="pilulaSaldo" class="pilula" hidden></span></div>
       <strong id="vSaldo">–</strong>
       <small id="varSaldo" class="var"></small>
     </article>
     <article class="card alerta" data-icone="pizza">
       <h3>Comprometimento</h3>
       <strong id="vPerc">–</strong>
+      <small class="var">Receitas vs. despesas do mês</small>
       <div class="barra"><div id="barraPerc"></div></div>
+      <small id="percPrevisto" class="var" hidden></small>
+    </article>
+    <article class="card saldo" data-icone="carteira">
+      <h3 title="Saldo atual das contas">Saldo atual</h3>
+      <strong id="vSaldoContas">–</strong>
+      <small id="infoSaldoContas" class="var"></small>
     </article>
   </section>
 
-  <!-- 2ª linha de cards -->
-  <section class="cards">
+  <!-- 2ª linha de cards: o que está em aberto no mês e as contas -->
+  <section class="cards dash">
     <article class="card receita" data-icone="relogio">
       <h3>Receitas em aberto</h3>
       <strong id="vAbertoRec">–</strong>
       <small id="infoAbertoRec" class="var"></small>
     </article>
+    <article class="card alerta acento-despesa" data-icone="relogio">
+      <h3>Despesas em aberto</h3>
+      <strong id="vAbertoDesp">–</strong>
+      <small id="infoAbertoDesp" class="var"></small>
+    </article>
     <article class="card despesa" data-icone="cartao" data-perm="despesas">
-      <h3><a class="link-card" href="/relatorios.html?r=despesas-cartao" title="Ver o relatório de despesas com cartão">Despesas com cartão</a></h3>
+      <h3><a class="link-card" href="/relatorios.html?r=despesas-cartao" title="Ver o relatório de despesas com cartão">Cartão de crédito</a></h3>
       <strong id="vCartao">–</strong>
       <small id="infoCartao" class="var"></small>
     </article>
-    <article class="card saldo" data-icone="carteira">
-      <div class="card-topo"><h3 title="Saldo atual das contas">Saldo atual</h3><button type="button" class="olho secundario" aria-pressed="false" aria-label="Ocultar saldos" title="Ocultar/exibir saldos"></button></div>
-      <strong id="vSaldoContas">–</strong>
-      <small id="infoSaldoContas" class="var"></small>
-    </article>
-    <article class="card tabela span2 acento-saldo" data-icone="banco">
-      <div class="card-topo"><h3>Saldo por conta</h3><button type="button" class="olho secundario" aria-pressed="false" aria-label="Ocultar saldos" title="Ocultar/exibir saldos"></button></div>
+    <article class="card tabela span2 acento-saldo">
+      <h3>Saldo por conta</h3>
       <div class="tabela-wrap pequena">
         <table>
           <thead><tr><th>Conta</th><th class="dir">Saldo atual</th></tr></thead>
@@ -104,7 +135,7 @@
   <!-- Próximos vencimentos -->
   <section class="card tabela vencimentos" data-perm="despesas|receitas">
     <div class="card-topo">
-      <h3>Próximos vencimentos <small class="dica">(em aberto: vencidos e próximos 7 dias)</small></h3>
+      <h3>Próximos vencimentos <small class="dica">(vencidos e vencendo nos próximos 7 dias)</small></h3>
       <a class="dica" href="/relatorios.html?r=vencimentos-faixa">Ver tudo por faixa de vencimento</a>
     </div>
     <div id="resumoVenc" class="resumo-venc"></div>
@@ -145,7 +176,7 @@
       <div class="tabela-wrap">
         <table>
           <thead>
-            <tr><th>Data</th><th>Descrição</th><th>Tipo</th><th class="dir">Valor</th></tr>
+            <tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th class="dir">Valor</th></tr>
           </thead>
           <tbody id="tbLancamentos"></tbody>
         </table>

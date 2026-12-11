@@ -218,6 +218,53 @@ async function carregar() {
   }
 }
 
+/* ------------------------------------------------ exportar a lista filtrada (CSV que abre no Excel) */
+function celulaCsv(v) {
+  let t = v === null || v === undefined ? '' : String(v);
+  // evita que o Excel execute fórmulas vindas de descrições
+  if (/^[=+\-@\t\r]/.test(t) && !/^-?\d+([.,]\d+)?$/.test(t)) t = "'" + t;
+  return /[";\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+}
+
+function textoDoSelect(id) {
+  const s = $(id);
+  return s.value ? (s.options[s.selectedIndex]?.text || '') : '';
+}
+
+function exportarLista() {
+  if (!itens.length) { aviso('avisoPagina', `Nenhuma ${CFG.singular} na lista para exportar.`); return; }
+  const num = v => (v === null || v === undefined ? '' : String(v).replace('.', ','));
+  const filtros = [`Situação: ${textoDoSelect('fSituacao')}`];
+  if ($('fDe').value || $('fAte').value) filtros.push(`Vencimento: ${dataBR($('fDe').value) || '...'} a ${dataBR($('fAte').value) || '...'}`);
+  [['fConta', 'Conta'], ['fCategoria', 'Categoria'], ['fSub', 'Subcategoria']].forEach(([id, rot]) => {
+    const t = textoDoSelect(id); if (t) filtros.push(`${rot}: ${t}`);
+  });
+  if ($('fBusca').value.trim()) filtros.push(`Documento: ${$('fBusca').value.trim()}`);
+
+  const linhas = [[CFG.titulo], [filtros.join(' · ')]];
+  if ($('infoLimite').textContent) linhas.push([$('infoLimite').textContent]);
+  linhas.push([]);
+  linhas.push(['Vencimento', 'Conta', 'Categoria', 'Subcategoria', 'Documento', 'Valor', 'Situação', CFG.dataQuitacao]);
+  const ordenados = [...itens].sort((a, b) => (a.vencimento || '').localeCompare(b.vencimento || '') || a.id - b.id);
+  let total = 0;
+  ordenados.forEach(it => {
+    total += Number(it.valor) || 0;
+    linhas.push([dataBR(it.vencimento), it.conta, it.categoria, it.subcategoria, it.numeroDoc, num(it.valor),
+      situacaoDe(it), it.quitada ? dataBR(it.dataQuitacao) : '']);
+  });
+  linhas.push(['TOTAL', '', '', '', `${ordenados.length} lançamento(s)`, num(Math.round(total * 100) / 100), '', '']);
+
+  const csv = '\ufeff' + linhas.map(l => l.map(celulaCsv).join(';')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${TIPO}-${hojeISO()}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function celula(texto, classe) {
   const td = document.createElement('td');
   td.textContent = texto;
@@ -801,6 +848,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       carregar();
     }));
 
+  $('btnExportar').addEventListener('click', exportarLista);
   $('btnLimpar').addEventListener('click', () => {
     $('fSituacao').value = 'pendentes';
     ['fDe', 'fAte', 'fConta', 'fCategoria', 'fSub', 'fBusca'].forEach(id => { $(id).value = ''; });
@@ -815,4 +863,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('btnLimparSelecao').addEventListener('click', () => { selecionados.clear(); desenharTabela(); atualizarLote(); });
 
   carregar();
+
+  // vindo do "+ Novo lançamento" do dashboard: já abre o formulário (e limpa o parâmetro do endereço)
+  const q = new URLSearchParams(location.search);
+  if (q.get('novo') === '1' && (!window.gf || (await gf.sessao, gf.pode(TIPO, 'incluir')))) {
+    q.delete('novo');
+    history.replaceState(null, '', `${location.pathname}?${q}`);
+    abrirLanc(null);
+  }
 });
